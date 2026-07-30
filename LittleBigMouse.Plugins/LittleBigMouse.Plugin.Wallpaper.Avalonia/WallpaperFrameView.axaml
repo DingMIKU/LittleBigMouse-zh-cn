@@ -39,9 +39,14 @@
 						HorizontalAlignment="Stretch" />
 					<ComboBox
 						ItemsSource="{Binding Styles}"
-						DisplayMemberPath="Name"
 						SelectedItem="{Binding SelectedStyle}"
-						HorizontalAlignment="Stretch" />
+						HorizontalAlignment="Stretch">
+						<ComboBox.ItemTemplate>
+							<DataTemplate DataType="wallpaper:StyleOption">
+								<TextBlock Text="{Binding Name}"/>
+							</DataTemplate>
+						</ComboBox.ItemTemplate>
+					</ComboBox>
 				</StackPanel>
 
 				<StackPanel Orientation="Horizontal" Spacing="6" IsVisible="{Binding IsColorKind}">
