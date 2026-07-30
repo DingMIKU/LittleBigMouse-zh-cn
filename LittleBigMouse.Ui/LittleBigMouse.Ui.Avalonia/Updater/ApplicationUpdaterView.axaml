@@ -16,19 +16,19 @@
         >
     <DockPanel Margin="10">
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-            <Label>Current Version :</Label>
+            <Label>当前版本：</Label>
             <Label Content="{Binding CurrentVersion}"/>
         </StackPanel>
 
         <StackPanel DockPanel.Dock="Top" Orientation="Horizontal">
-            <Label>Online version :</Label>
+            <Label>在线版本：</Label>
             <Label Content="{Binding NewVersion}"/>
         </StackPanel>
 
         <!-- Buttons and progress stay pinned at the bottom, always visible. -->
         <StackPanel Height="40" DockPanel.Dock="Bottom" VerticalAlignment="Bottom" HorizontalAlignment="Right" Orientation="Horizontal">
-            <Button FontWeight="Bold" IsDefault="True" Padding="5" Command="{Binding UpdateCommand}"> Update </Button>
-            <Button Padding="5" Click="ButtonBase_OnClick"> Cancel </Button>
+            <Button FontWeight="Bold" IsDefault="True" Padding="5" Command="{Binding UpdateCommand}"> 更新 </Button>
+            <Button Padding="5" Click="ButtonBase_OnClick"> 取消 </Button>
         </StackPanel>
         <ProgressBar DockPanel.Dock="Bottom" Height="20" Value="{Binding Progress}" Maximum="100" Margin="20"/>
 

@@ -73,6 +73,6 @@
                 Text="{Binding BottomInDip}"/>
         </StackPanel>
         
-        <Button Width="50" Height="50" Click="ButtonBase_OnClick">Update</Button>
+        <Button Width="50" Height="50" Click="ButtonBase_OnClick">更新</Button>
     </Grid>
 </Window>

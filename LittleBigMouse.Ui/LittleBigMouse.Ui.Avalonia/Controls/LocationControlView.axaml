@@ -27,11 +27,11 @@
 		<StackPanel HorizontalAlignment="Right" Orientation="Horizontal">
 
 			<Button Classes="ToolbarButton">
-				<ToolTip.Tip>Export layout</ToolTip.Tip>
+				<ToolTip.Tip>导出布局</ToolTip.Tip>
 				<Button.Flyout>
 					<MenuFlyout Placement="TopEdgeAlignedLeft">
 						<MenuItem Header="导出布局..." Click="ExportLayout_Click"/>
-						<MenuItem Header="Copy layout" Click="CopyLayout_Click"/>
+						<MenuItem Header="复制布局" Click="CopyLayout_Click"/>
 						<MenuItem Header="打开虚拟布局..." Click="OpenVirtualLayout_Click"
 						          IsVisible="{Binding Model.Options.DebugTools, FallbackValue=False}"
 						          ToolTip.Tip="查看其他用户导出的布局（无需硬件支持）。仅供显示：不能作为你自己的布局加载。"/>
@@ -44,25 +44,25 @@
 
 			<Button Classes="ToolbarButton"
 				Command="{Binding SaveCommand}">
-				<ToolTip.Tip>Save</ToolTip.Tip>
+				<ToolTip.Tip>保存</ToolTip.Tip>
 				<icons:IconView Height="22" Width="22" Path="Icon/Save"/>
 			</Button>
 
 			<Button Classes="ToolbarButton"
 				Command="{Binding StartCommand}">
-				<ToolTip.Tip>Apply/Start</ToolTip.Tip>
+				<ToolTip.Tip>应用/启动</ToolTip.Tip>
 				<icons:IconView Height="22" Width="22" Path="Icon/Start"/>
 			</Button>
 
 			<Button Classes="ToolbarButton"
 				Command="{Binding StopCommand}">
-				<ToolTip.Tip>Stop</ToolTip.Tip>
+				<ToolTip.Tip>停止</ToolTip.Tip>
 				<icons:IconView Height="22" Width="22" Path="Icon/Stop"/>
 			</Button>
 
 			<Button Classes="ToolbarButton"
 				Command="{Binding UndoCommand}">
-				<ToolTip.Tip>Undo</ToolTip.Tip>
+				<ToolTip.Tip>撤销</ToolTip.Tip>
 				<icons:IconView Height="22" Width="22" Path="Icon/Undo"/>
 			</Button>
 

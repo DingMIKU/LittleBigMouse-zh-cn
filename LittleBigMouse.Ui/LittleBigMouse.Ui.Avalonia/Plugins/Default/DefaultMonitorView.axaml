@@ -240,7 +240,7 @@
 		</StackPanel>
 
 		<StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom">
-			<Button IsVisible="{Binding !Attached}" Command="{Binding AttachCommand}" CommandParameter="{Binding $parent[Window]}">Attach</Button>
+			<Button IsVisible="{Binding !Attached}" Command="{Binding AttachCommand}" CommandParameter="{Binding $parent[Window]}">附加</Button>
 			<DropDownButton IsVisible="{Binding DetachVisible}" Content="Actions">
 				<DropDownButton.Flyout>
 					<MenuFlyout>
@@ -253,8 +253,8 @@
 					</MenuFlyout>
 				</DropDownButton.Flyout>
 			</DropDownButton>
-			<Label IsVisible="{Binding Primary}">Primary</Label>
-			<Label IsVisible="{Binding Excluded}" Opacity="0.7">Mouse excluded</Label>
+			<Label IsVisible="{Binding Primary}">主显示器</Label>
+			<Label IsVisible="{Binding Excluded}" Opacity="0.7">鼠标已排除</Label>
 		</StackPanel>
 
 	</Grid>

@@ -66,7 +66,7 @@ public partial class LocationControlView : UserControl
             var files = await provider.OpenFilePickerAsync(new FilePickerOpenOptions
             {
                 AllowMultiple = false,
-                FileTypeFilter = new FilePickerFileType[]{ new ("Layout export")
+                FileTypeFilter = new FilePickerFileType[]{ new ("布局导出文件")
                 {
                     Patterns = new[] { "*.json", "*.gz" },
                     AppleUniformTypeIdentifiers = new[] { "public.json", "org.gnu.gnu-zip-archive" },
