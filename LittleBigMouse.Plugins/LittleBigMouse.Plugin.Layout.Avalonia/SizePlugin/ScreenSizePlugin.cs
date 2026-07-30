@@ -37,7 +37,7 @@ public class ScreenSizePlugin(IMainService mainService) : Bootloader
             c.AddViewModeButton<ScreenSizeViewMode>(
                 "size",
                 "Icon/MonitorSize",
-                "Size"
+                "尺寸"
                 )
         );
         return Task.FromResult(BootState.Completed);

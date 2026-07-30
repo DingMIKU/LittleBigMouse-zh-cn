@@ -21,15 +21,15 @@
 
 			<StackPanel Orientation="Horizontal" Spacing="12">
 				<RadioButton Content="每屏" IsChecked="{Binding IsPerScreenMode}" />
-				<RadioButton Content="Span" IsChecked="{Binding IsSpanMode}" />
+				<RadioButton Content="跨屏" IsChecked="{Binding IsSpanMode}" />
 			</StackPanel>
 
 			<!-- Per-screen: image or solid color for this monitor -->
 			<StackPanel Spacing="6" IsVisible="{Binding IsPerScreenMode}">
 
 				<StackPanel Orientation="Horizontal" Spacing="12">
-					<RadioButton Content="Image" IsChecked="{Binding IsImageKind}" />
-					<RadioButton Content="Color" IsChecked="{Binding IsColorKind}" />
+					<RadioButton Content="图像" IsChecked="{Binding IsImageKind}" />
+					<RadioButton Content="纯色" IsChecked="{Binding IsColorKind}" />
 				</StackPanel>
 
 				<StackPanel Spacing="6" IsVisible="{Binding IsImageKind}">
@@ -39,6 +39,7 @@
 						HorizontalAlignment="Stretch" />
 					<ComboBox
 						ItemsSource="{Binding Styles}"
+						DisplayMemberPath="Name"
 						SelectedItem="{Binding SelectedStyle}"
 						HorizontalAlignment="Stretch" />
 				</StackPanel>

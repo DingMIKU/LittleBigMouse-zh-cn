@@ -241,7 +241,7 @@
 
 		<StackPanel HorizontalAlignment="Left" VerticalAlignment="Bottom">
 			<Button IsVisible="{Binding !Attached}" Command="{Binding AttachCommand}" CommandParameter="{Binding $parent[Window]}">附加</Button>
-			<DropDownButton IsVisible="{Binding DetachVisible}" Content="Actions">
+			<DropDownButton IsVisible="{Binding DetachVisible}" Content="操作">
 				<DropDownButton.Flyout>
 					<MenuFlyout>
 						<MenuItem Header="分离" Command="{Binding DetachCommand}" CommandParameter="{Binding $parent[Window]}"/>

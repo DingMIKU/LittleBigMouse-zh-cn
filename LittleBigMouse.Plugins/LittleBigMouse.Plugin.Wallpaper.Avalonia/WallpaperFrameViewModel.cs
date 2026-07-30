@@ -7,6 +7,11 @@ using ReactiveUI;
 
 namespace LittleBigMouse.Plugin.Wallpaper.Avalonia;
 
+public record StyleOption(WallpaperStyle Value, string Name)
+{
+    public override string ToString() => Name;
+}
+
 public class WallpaperFrameViewModel : ViewModel<PhysicalMonitor>
 {
     readonly WallpaperManager _manager;
@@ -78,7 +83,7 @@ public class WallpaperFrameViewModel : ViewModel<PhysicalMonitor>
     }
 
     public string ImageName
-        => Path.GetFileName(Screen?.ImagePath) is { Length: > 0 } name ? name : "Choose image…";
+        => Path.GetFileName(Screen?.ImagePath) is { Length: > 0 } name ? name : "选择图像…";
 
     public void SetImage(string path)
     {
@@ -89,16 +94,28 @@ public class WallpaperFrameViewModel : ViewModel<PhysicalMonitor>
         _manager.Commit();
     }
 
-    public static WallpaperStyle[] Styles { get; } =
-        [WallpaperStyle.Fill, WallpaperStyle.Fit, WallpaperStyle.Stretch, WallpaperStyle.Tile, WallpaperStyle.Center];
+    public static StyleOption[] Styles { get; } =
+    [
+        new(WallpaperStyle.Fill, "填充"),
+        new(WallpaperStyle.Fit, "适应"),
+        new(WallpaperStyle.Stretch, "拉伸"),
+        new(WallpaperStyle.Tile, "平铺"),
+        new(WallpaperStyle.Center, "居中"),
+    ];
 
-    public WallpaperStyle SelectedStyle
+    public StyleOption SelectedStyle
     {
-        get => Screen?.Style ?? WallpaperStyle.Fill;
+        get
+        {
+            var s = Screen?.Style ?? WallpaperStyle.Fill;
+            // FirstOrDefault with a fallback so an unknown persisted enum value
+            // still resolves to a valid list entry instead of returning null.
+            return Styles.FirstOrDefault(o => o.Value == s) ?? Styles[0];
+        }
         set
         {
-            if (Screen is not { } screen || screen.Style == value) return;
-            screen.Style = value;
+            if (Screen is not { } screen || value is null || screen.Style == value.Value) return;
+            screen.Style = value.Value;
             this.RaisePropertyChanged();
             _manager.Commit();
         }
@@ -122,7 +139,7 @@ public class WallpaperFrameViewModel : ViewModel<PhysicalMonitor>
         => Color.TryParse(ColorHex, out var color) ? new SolidColorBrush(color) : Brushes.Transparent;
 
     public string SpanImageName
-        => Path.GetFileName(_manager.SpanImagePath) is { Length: > 0 } name ? name : "Choose image…";
+        => Path.GetFileName(_manager.SpanImagePath) is { Length: > 0 } name ? name : "选择图像…";
 
     public void SetSpanImage(string path) => _manager.SpanImagePath = path;
 }

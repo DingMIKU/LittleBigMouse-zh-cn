@@ -233,17 +233,17 @@ public class MainService : ReactiveModel, IMainService
                 _notify.Visible = !_options.HideTrayIcon;
         };
 
-        await _notify.AddMenuAsync(-1, "Check for update","Icon/lbm_on", async () => await _updaterLocator().CheckUpdateAsync(true));
-        await _notify.AddMenuAsync(-1, "Open","Icon/lbm_off", ShowControlAsync);
-        await _notify.AddMenuAsync(-1, "Start","Icon/Start", StartFromUserAsync);
-        await _notify.AddMenuAsync(-1, "Stop","Icon/Stop", () =>
+        await _notify.AddMenuAsync(-1, "检查更新","Icon/lbm_on", async () => await _updaterLocator().CheckUpdateAsync(true));
+        await _notify.AddMenuAsync(-1, "打开","Icon/lbm_off", ShowControlAsync);
+        await _notify.AddMenuAsync(-1, "启动","Icon/Start", StartFromUserAsync);
+        await _notify.AddMenuAsync(-1, "停止","Icon/Stop", () =>
         {
             MonitorsLayout.Options.Enabled = false;
             _layoutPersistence.SaveEnabled(MonitorsLayout);
             return _littleBigMouseClientService.StopAsync();
         });
-        await _notify.AddMenuAsync(-1, "Refresh", "Icon/Refresh", RefreshAsync);
-        await _notify.AddMenuAsync(-1, "Exit", "Icon/sys/Close", QuitAsync);
+        await _notify.AddMenuAsync(-1, "刷新", "Icon/Refresh", RefreshAsync);
+        await _notify.AddMenuAsync(-1, "退出", "Icon/sys/Close", QuitAsync);
 
         // Apply the initial "hide tray icon" preference BEFORE loading the icon bitmap.
         // SetIconAsync queues a dispatcher lambda that checks _visible; if Visible=false

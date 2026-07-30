@@ -41,7 +41,7 @@ public class VcpPlugin(IMainService mainService, ILayoutOptions options) : Bootl
             c.AddViewModeButton<MonitorVcpViewMode>(
                 "vcp",
                 "Icon/MonitorVcp",
-                "Vcp control",
+                "VCP 控制",
                 // Off by default: the panel only shows for users who opted in.
                 options.WhenAnyValue(o => o.VcpControl))
         );

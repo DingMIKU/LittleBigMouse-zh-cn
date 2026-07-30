@@ -36,6 +36,41 @@ RestartApplications=no
 
 [Files]
 Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.exe"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
+
+; 本地化 Inno Setup 默认安装消息为简体中文（仅覆盖用户可见的字符串，技术 ID 不动）
+[Messages]
+BeveledLabel=Little Big Mouse 安装程序
+WelcomeLabel2=安装程序将把 [name/ver] 安装到您的电脑。\r\n\r\n点击「下一步」继续。
+ReadyLabel=安装程序已就绪，可以开始安装 Little Big Mouse。
+ReadyMemoTitle=安装信息
+ReadyMemoLabel=安装程序已准备好安装 Little Big Mouse，请检查以下设置：
+InstallLabel=点击「安装」继续安装。
+InstallingLabel=正在安装 Little Big Mouse，请稍候…
+FinishedLabel=安装程序已在您的电脑上完成 Little Big Mouse 的安装。
+FinishedHeadingLabel=安装完成
+ClickFinish=点击「完成」关闭安装程序。
+SelectDirTitle=选择安装位置
+SelectDirLabel=安装程序将把 Little Big Mouse 安装到以下文件夹。
+SelectBrowseTitle=选择目标文件夹
+SelectBrowseLabel=选择 Little Big Mouse 的安装文件夹：
+SelectProgramGroupTitle=选择开始菜单文件夹
+SelectProgramGroupLabel=安装程序将在以下开始菜单文件夹中创建程序快捷方式。
+SetupWindowTitle=安装 - Little Big Mouse
+InfoBeforeLabel=请在继续之前阅读以下重要信息。
+InformationTitle=信息
+ConfirmUninstall=确定要完全移除 Little Big Mouse 及其所有组件吗？
+UninstallStatus=正在从您的电脑中移除 Little Big Mouse，请稍候…
+UninstalledLess=Little Big Mouse 已从您的电脑中移除。
+YesButton=&是
+NoButton=&否
+NextButton=&下一步 >
+BackButton=< &上一步
+CancelButton=取消
+CloseButton=&关闭
+BrowseButton=&浏览…
+WizardPreparing=正在准备安装…
+PreparingDesc=安装程序正在准备安装 Little Big Mouse 所需要的组件。
+
 #if HookImpl == "cpp"
 Source: "..\LittleBigMouse.Hook\bin\x64\Release\*.exe"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
 #endif

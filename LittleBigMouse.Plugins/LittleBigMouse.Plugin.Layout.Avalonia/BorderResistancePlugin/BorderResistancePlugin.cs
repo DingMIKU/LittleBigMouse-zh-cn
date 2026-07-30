@@ -37,7 +37,7 @@ public class BorderResistancePlugin(IMainService mainService) : Bootloader
             c.AddViewModeButton<BorderResistanceViewMode>(
                 "resistance",
                 "Icon/MonitorBorderResistance",
-                "Border resistance"
+                "边框阻力"
                 )
         );
         return Task.FromResult(BootState.Completed);

@@ -12,7 +12,7 @@ public class MonitorLocationPlugin(IMainService mainService) : Bootloader
             c.AddViewModeButton<MonitorLocationViewMode>(
                 "location",
                 "Icon/MonitorLocation",
-                "Location"
+                "位置"
 
         ));
         return Task.FromResult(BootState.Completed);
