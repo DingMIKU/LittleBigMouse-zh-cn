@@ -36,11 +36,25 @@ RestartApplications=no
 
 [Files]
 Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.exe"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
+#if HookImpl == "cpp"
+Source: "..\LittleBigMouse.Hook\bin\x64\Release\*.exe"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
+#endif
+Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.dll"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
+Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.xml"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
+Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.json"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
+
+;Source: "..\bin\x86\Release\net10.0\*.exe"; DestDir: "{app}"; Check: not Is64BitInstallMode
+;Source: "..\bin\x86\Release\net10.0\*.dll"; DestDir: "{app}"; Check: not Is64BitInstallMode
+;Source: "..\bin\x86\Release\net10.0\*.xml"; DestDir: "{app}"; Check: not Is64BitInstallMode; Flags: recursesubdirs ignoreversion
+
+[InstallDelete]
+; Old NSIS install (<= 5.2.3) lived in the same folder; drop its leftover uninstaller.
+Type: files; Name: "{app}\Uninstall.exe"
 
 ; 本地化 Inno Setup 默认安装消息为简体中文（仅覆盖用户可见的字符串，技术 ID 不动）
 [Messages]
 BeveledLabel=Little Big Mouse 安装程序
-WelcomeLabel2=安装程序将把 [name/ver] 安装到您的电脑。\r\n\r\n点击「下一步」继续。
+WelcomeLabel2=安装程序将把 [name] [ver] 安装到您的电脑。#13#10#13#10点击「下一步」继续。
 ReadyLabel=安装程序已就绪，可以开始安装 Little Big Mouse。
 ReadyMemoTitle=安装信息
 ReadyMemoLabel=安装程序已准备好安装 Little Big Mouse，请检查以下设置：
@@ -61,30 +75,15 @@ InformationTitle=信息
 ConfirmUninstall=确定要完全移除 Little Big Mouse 及其所有组件吗？
 UninstallStatus=正在从您的电脑中移除 Little Big Mouse，请稍候…
 UninstalledLess=Little Big Mouse 已从您的电脑中移除。
-YesButton=&是
-NoButton=&否
-NextButton=&下一步 >
-BackButton=< &上一步
+YesButton=是
+NoButton=否
+NextButton=下一步
+BackButton=上一步
 CancelButton=取消
-CloseButton=&关闭
-BrowseButton=&浏览…
-WizardPreparing=正在准备安装…
+CloseButton=关闭
+BrowseButton=浏览
+WizardPreparing=正在准备安装
 PreparingDesc=安装程序正在准备安装 Little Big Mouse 所需要的组件。
-
-#if HookImpl == "cpp"
-Source: "..\LittleBigMouse.Hook\bin\x64\Release\*.exe"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
-#endif
-Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.dll"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
-Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.xml"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
-Source: "..\LittleBigMouse.Ui\LittleBigMouse.Ui.Avalonia\bin\x64\Release\net10.0\*.json"; DestDir: "{app}"; Check: Is64BitInstallMode; Flags: recursesubdirs ignoreversion
-
-;Source: "..\bin\x86\Release\net10.0\*.exe"; DestDir: "{app}"; Check: not Is64BitInstallMode
-;Source: "..\bin\x86\Release\net10.0\*.dll"; DestDir: "{app}"; Check: not Is64BitInstallMode
-;Source: "..\bin\x86\Release\net10.0\*.xml"; DestDir: "{app}"; Check: not Is64BitInstallMode; Flags: recursesubdirs ignoreversion
-
-[InstallDelete]
-; Old NSIS install (<= 5.2.3) lived in the same folder; drop its leftover uninstaller.
-Type: files; Name: "{app}\Uninstall.exe"
 
 [Registry]
 ; Remove the stale "LittleBigMouse" (NSIS, <= 5.2.3) Programs & Features entry so it
