@@ -46,7 +46,7 @@
 				<icons:IconView Height="22"
 				                Width="22"
 				                Path="Icon/MonitorList"
-				                ToolTip.Tip="Switch to list view"
+				                ToolTip.Tip="切换到列表视图"
 				/>
 			</ToggleButton>
 		</StackPanel>

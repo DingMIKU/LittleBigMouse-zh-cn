@@ -9,7 +9,7 @@
         MaxHeight="560"
         WindowStartupLocation="CenterScreen"
 		SizeToContent="Height"
-        Title="Update Little Big Mouse"
+        Title="更新 Little Big Mouse"
 		Icon="{Binding MainIcon}"
         d:DesignHeight="300" d:DesignWidth="300"
         x:DataType="updater:ApplicationUpdaterViewModel"
@@ -37,7 +37,7 @@
         <ScrollViewer VerticalScrollBarVisibility="Auto" MaxHeight="300" Margin="0,0,0,8">
             <TextBlock
                 FontWeight="Bold"
-                Text="{Binding Message,FallbackValue=New version available}"
+                Text="{Binding Message,FallbackValue=有新版本可用}"
                 TextWrapping="Wrap"
                 />
         </ScrollViewer>

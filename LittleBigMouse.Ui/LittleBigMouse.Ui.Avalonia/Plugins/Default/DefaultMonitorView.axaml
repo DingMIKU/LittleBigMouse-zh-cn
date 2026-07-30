@@ -244,9 +244,9 @@
 			<DropDownButton IsVisible="{Binding DetachVisible}" Content="Actions">
 				<DropDownButton.Flyout>
 					<MenuFlyout>
-						<MenuItem Header="Detach" Command="{Binding DetachCommand}" CommandParameter="{Binding $parent[Window]}"/>
-						<MenuItem Header="Make primary" Command="{Binding MakePrimaryCommand}" CommandParameter="{Binding $parent[Window]}"/>
-						<MenuItem Header="Exclude from mouse layout"
+						<MenuItem Header="分离" Command="{Binding DetachCommand}" CommandParameter="{Binding $parent[Window]}"/>
+						<MenuItem Header="设为主显示器" Command="{Binding MakePrimaryCommand}" CommandParameter="{Binding $parent[Window]}"/>
+						<MenuItem Header="从鼠标布局中排除"
 						          ToolTip.Tip="The monitor stays on the desktop but the cursor can never travel onto it — for displays that are not really monitors (pump LCDs, sensor panels…)"
 						          ToggleType="CheckBox" IsChecked="{Binding Excluded}"
 						          Command="{Binding ToggleExcludedCommand}"/>

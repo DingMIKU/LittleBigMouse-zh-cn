@@ -21,8 +21,8 @@
                 </StackPanel>
                 
                 <StackPanel Orientation="Vertical" Margin="5,0,0,0" VerticalAlignment="Center">
-                    <mah:ToggleSwitch  Content="Allow overlaps" IsOn="{Binding Path=Layout.AllowOverlaps, Mode=TwoWay}"/>
-                    <mah:ToggleSwitch  Content="Allow discontinuity" IsOn="{Binding Path=Layout.AllowDiscontinuity, Mode=TwoWay}"/>
+                    <mah:ToggleSwitch  Content="允许重叠" IsOn="{Binding Path=Layout.AllowOverlaps, Mode=TwoWay}"/>
+                    <mah:ToggleSwitch  Content="允许不连续" IsOn="{Binding Path=Layout.AllowDiscontinuity, Mode=TwoWay}"/>
                     <!--<CheckBox   Content="Show Rulers" IsChecked="{Binding Path=ShowRulers, Mode=TwoWay}" Foreground="LightGray" />-->
                 </StackPanel>
                 
@@ -34,7 +34,7 @@
                 
                 <StackPanel Orientation="Vertical" Margin="5,0,0,0" VerticalAlignment="Center">
                     <mah:ToggleSwitch   Content="Auto Check for update"  IsOn="{Binding Path=Layout.AutoUpdate, Mode=TwoWay}"/>
-                    <mah:ToggleSwitch   Content="Load at startup"  IsOn="{Binding Path=Layout.LoadAtStartup, Mode=TwoWay}"/>
+                    <mah:ToggleSwitch   Content="开机自启"  IsOn="{Binding Path=Layout.LoadAtStartup, Mode=TwoWay}"/>
                     <mah:ToggleSwitch   Content="Enabled" IsOn="{Binding Path=Layout.Enabled, Mode=TwoWay}"/>
                 </StackPanel>
                 
