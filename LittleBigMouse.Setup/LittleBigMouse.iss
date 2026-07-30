@@ -83,27 +83,19 @@ InformationTitle=信息
 ConfirmUninstall=确定要完全移除 Little Big Mouse 及其所有组件吗？
 UninstallStatus=正在从您的电脑中移除 Little Big Mouse，请稍候…
 UninstalledLess=Little Big Mouse 已从您的电脑中移除。
-UninstalledAlmost=Little Big Mouse 已从您的电脑中移除。#13#10#13#10点击「完成」关闭。
-YesButton=是(&Y)
-NoButton=否(&N)
-ClickInstall=安装(&I)
-ClickNext=下一步(&N) >
-ClickBack=< 上一步(&B)
-ExitSetupButton=退出(&X)
+YesButton=是
+NoButton=否
+NextButton=下一步
+BackButton=上一步
 CancelButton=取消
-CloseButton=关闭(&C)
-BrowseButton=浏览(&B)…
-NewFolderName=新文件夹
-SetupAborted=安装未完成。#13#10#13#10请修复问题后重新运行安装程序。
-SelectLanguageTitle=选择安装语言
-SelectLanguageLabel=选择安装过程中使用的语言。
+CloseButton=关闭
+BrowseButton=浏览
 WizardPreparing=正在准备安装
 PreparingDesc=安装程序正在准备安装 Little Big Mouse 所需要的组件。
 RestartLabel=安装程序将重新启动您的电脑以完成 Little Big Mouse 的安装。#13#10#13#10点击「是」立即重启，或点击「否」稍后手动重启。
 FinishedRestartLabel=Little Big Mouse 已安装完成。#13#10#13#10请重启您的电脑以完成安装。
 RestartingLabel=正在重启电脑…
 PreparingRestartDesc=安装程序正在准备重启您的电脑。
-
 
 [Registry]
 ; Remove the stale "LittleBigMouse" (NSIS, <= 5.2.3) Programs & Features entry so it
