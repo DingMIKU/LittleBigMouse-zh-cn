@@ -202,24 +202,24 @@ public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
 
     public List<ListItem> AlgorithmList { get; } =
     [
-        new("Strait", "Strait", "Simple and highly CPU-efficient transition."),
-        new("Cross", "Corner crossing", "In direction-friendly manner, allows traversal through corners.")
+        new("Strait", "直线", "简单且 CPU 占用极低的过渡方式。"),
+        new("Cross", "过拐角", "按方向自然过渡，允许穿越屏幕拐角。")
     ];
 
     public List<ListItem> BorderValuesList { get; } =
     [
-        new("PerModel", "Per model", "Borders are shared by all monitors of the same make/model."),
-        new("PerMonitor", "Per monitor", "Each physical monitor keeps its own borders.")
+        new("PerModel", "按型号", "边框在相同型号的所有显示器间共享。"),
+        new("PerMonitor", "按显示器", "每个物理显示器独立保存自己的边框。")
     ];
 
     public List<ListItem> PriorityList { get; } =
     [
-        new("Idle", "Idle", ""),
-        new("Below", "Below", ""),
-        new("Normal", "Normal", ""),
-        new("Above", "Above", ""),
-        new("High", "High", ""),
-        new("Realtime", "Realtime", "")
+        new("Idle", "空闲", ""),
+        new("Below", "低", ""),
+        new("Normal", "普通", ""),
+        new("Above", "较高", ""),
+        new("High", "高", ""),
+        new("Realtime", "实时", "")
     ];
 
     public ListItem? SelectedAlgorithm

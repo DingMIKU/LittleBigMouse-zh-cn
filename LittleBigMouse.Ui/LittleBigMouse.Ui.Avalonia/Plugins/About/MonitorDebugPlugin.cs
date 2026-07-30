@@ -13,7 +13,7 @@ public class AboutMonitorPlugin(IMainService mainService) : Bootloader
             c.AddViewModeButton<MonitorAboutViewMode>(
                 "about",
                 "Icon/MonitorAbout",
-                "About")
+                "关于")
         );
         return Task.FromResult(BootState.Completed);
     }
