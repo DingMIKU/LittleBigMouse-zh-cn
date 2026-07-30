@@ -452,8 +452,8 @@
                                 <StackPanel Spacing="8">
                                     <TextBlock Classes="cardTitle" Margin="0" Text="网络地址"/>
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                                        <TextBox MinHeight="34" PlaceholderText="Projector IPv4 address" Text="{Binding Hisense.IpAddress, Mode=TwoWay}"/>
-                                        <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.DiscoverCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="Discover"/>
+                                        <TextBox MinHeight="34" PlaceholderText="投影机 IPv4 地址" Text="{Binding Hisense.IpAddress, Mode=TwoWay}"/>
+                                        <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.DiscoverCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="搜索"/>
                                     </Grid>
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                                         <TextBlock Classes="cardTitle" Margin="0" Text="控制器 MAC" VerticalAlignment="Center"/>
@@ -473,7 +473,7 @@
                                     </Grid>
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
                                         <TextBox Text="{Binding Hisense.Pin, Mode=TwoWay}" PlaceholderText="投影机上显示的 PIN"/>
-                                        <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.PairCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="Pair"/>
+                                        <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.PairCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="配对"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>
@@ -571,7 +571,7 @@
                                                     Content="{Binding Hisense.TrafficButtonText}"/>
                                             <Button Classes="compactAction"
                                                     Command="{Binding Hisense.ClearTrafficCommand}"
-                                                    Content="Clear"/>
+                                                    Content="清空"/>
                                         </StackPanel>
                                         <TextBox MinHeight="120" MaxHeight="260" FontSize="10"
                                                  AcceptsReturn="True" TextWrapping="Wrap"
@@ -910,7 +910,7 @@
                                 <Button Content="调整白点" FontSize="12" Padding="10,4"
                                         Command="{Binding ProbeBrightnessCommand}"
                                         IsVisible="{Binding !TuneRunning}"/>
-                                <Button Content="Stop" FontSize="12" Padding="10,4"
+                                <Button Content="停止" FontSize="12" Padding="10,4"
                                         Command="{Binding StopTuneCommand}"
                                         IsVisible="{Binding TuneRunning}"/>
                                 <Button Content="清空数据" FontSize="12" Padding="10,4"
@@ -928,7 +928,7 @@
             <Border Classes="card" IsVisible="{Binding AnywayVisibility}">
                 <StackPanel Spacing="8" HorizontalAlignment="Center" Margin="0,6">
                     <TextBlock Classes="rowLabel" Text="此显示器不支持 DDC/CI。" HorizontalAlignment="Center"/>
-                    <Button Content="Try anyway" Command="{Binding AnywayCommand}" HorizontalAlignment="Center"/>
+                    <Button Content="仍要尝试" Command="{Binding AnywayCommand}" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
 

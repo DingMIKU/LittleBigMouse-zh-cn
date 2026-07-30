@@ -11,6 +11,6 @@ public class UiCommandDesign : UiCommand
         if(!Design.IsDesignMode) throw new NotSupportedException("Only for design mode");
 
         IconPath = "Icon/Parts/Power";
-        ToolTipText = "Settings";
+        ToolTipText = "设置";
     }
 }

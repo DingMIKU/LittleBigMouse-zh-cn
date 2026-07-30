@@ -32,12 +32,12 @@ public partial class MonitorWarningDialog : Window
     {
         var dialog = new MonitorWarningDialog
         {
-            Title = "Attach monitor"
+            Title = "附加显示器"
         };
-        dialog.HeadingText.Text = "Attach this monitor to the desktop?";
-        dialog.BodyText.Text = "LittleBigMouse will re-enable this monitor with its last saved position, resolution, orientation and refresh rate. If those no longer match your setup, a monitor may receive an unsupported mode or another screen may change resolution.";
-        dialog.RecoveryTitle.Text = "If a screen ends up black or misconfigured:";
-        dialog.ConfirmButton.Content = "Attach";
+        dialog.HeadingText.Text = "将此显示器附加到桌面？";
+        dialog.BodyText.Text = "LittleBigMouse 将使用上次保存的位置、分辨率、方向和刷新率重新启用此显示器。如果这些参数已不再匹配你的当前设置，显示器可能进入不支持的模式，或其它屏幕的分辨率发生变化。";
+        dialog.RecoveryTitle.Text = "如果屏幕变黑或配置错误：";
+        dialog.ConfirmButton.Content = "附加";
 
         return dialog.ShowAsync(owner);
     }
@@ -46,15 +46,15 @@ public partial class MonitorWarningDialog : Window
     {
         var dialog = new MonitorWarningDialog
         {
-            Title = "Make primary monitor"
+            Title = "设为主显示器"
         };
-        dialog.HeadingText.Text = "Make this monitor the primary display?";
-        dialog.BodyText.Text = "Windows anchors the desktop on the primary display: every monitor position changes, open windows may move, and the taskbar goes to the new primary. LittleBigMouse will re-anchor its layout accordingly.";
-        dialog.RecoveryTitle.Text = "To revert:";
-        dialog.Step1.Text = "Use 'Make primary' on the previous monitor, or in Settings > System > Display select it and check 'Make this my main display'.";
+        dialog.HeadingText.Text = "将这个显示器设为主显示器？";
+        dialog.BodyText.Text = "Windows 将桌面锚定在主显示器上：所有显示器的位置都会变化，已打开的窗口可能移动，任务栏会迁移到新的主显示器。LittleBigMouse 会相应地重新锚定它的布局。";
+        dialog.RecoveryTitle.Text = "撤销方法：";
+        dialog.Step1.Text = "在原主显示器上点击「设为主显示器」，或在「设置 > 系统 > 显示」中选中并勾选「作为主显示器」。";
         dialog.Step2.IsVisible = false;
         dialog.Step3.IsVisible = false;
-        dialog.ConfirmButton.Content = "Make primary";
+        dialog.ConfirmButton.Content = "设为主显示器";
 
         return dialog.ShowAsync(owner);
     }
@@ -68,17 +68,17 @@ public partial class MonitorWarningDialog : Window
     {
         var dialog = new MonitorWarningDialog
         {
-            Title = "Apply layout to system"
+            Title = "应用布局到系统"
         };
-        dialog.HeadingText.Text = "Apply this layout to the system configuration?";
-        dialog.BodyText.Text = "Monitor positions will be recomputed from the physical layout and applied to the system immediately. The system cannot represent bezels or gaps: adjacent monitors become edge-to-edge, aligned on their physical crossing point.";
-        dialog.RecoveryTitle.Text = "If the result looks wrong:";
-        dialog.Step1.Text = "1. Rearrange the monitors in the system display settings, or use 'Place from windows config' to re-import the system layout into LittleBigMouse.";
+        dialog.HeadingText.Text = "将该布局应用到系统配置？";
+        dialog.BodyText.Text = "显示器位置将根据物理布局重新计算并立即应用到系统。系统无法表示边框或间隙：相邻显示器会紧贴在一起，按物理交叉点对齐。";
+        dialog.RecoveryTitle.Text = "如果结果异常：";
+        dialog.Step1.Text = "1. 在系统显示设置中重新排列显示器，或使用「从 Windows 配置导入」将系统布局重新导入 LittleBigMouse。";
         dialog.Step2.IsVisible = false;
         dialog.Step3.IsVisible = false;
         dialog.DontShowAgainCheckBox.IsVisible = false;
         dialog.ScaleCheckBox.IsVisible = offerScale;
-        dialog.ConfirmButton.Content = "Apply";
+        dialog.ConfirmButton.Content = "应用";
 
         var (confirmed, _) = await dialog.ShowAsync(owner);
         return (confirmed, confirmed && dialog.ScaleCheckBox.IsChecked == true);
@@ -88,19 +88,19 @@ public partial class MonitorWarningDialog : Window
     {
         var dialog = new MonitorWarningDialog
         {
-            Title = "Display change failed"
+            Title = "显示器配置更改失败"
         };
-        dialog.HeadingText.Text = $"The system could not {action}.";
-        dialog.BodyText.Text = "LittleBigMouse stopped the operation and restored the last known desktop configuration. No partial monitor layout was intentionally applied.";
-        dialog.RecoveryTitle.Text = "What to do next:";
-        dialog.Step1.Text = "Open the system display settings and confirm that every monitor is connected and using a supported mode, then try again.";
+        dialog.HeadingText.Text = $"系统无法{action}。";
+        dialog.BodyText.Text = "LittleBigMouse 已停止操作并恢复上次的桌面配置。未应用任何部分显示器布局。";
+        dialog.RecoveryTitle.Text = "下一步：";
+        dialog.Step1.Text = "打开系统显示设置，确认每台显示器都已连接并使用支持的模式，然后重试。";
         dialog.Step2.IsVisible = false;
         dialog.Step3.IsVisible = false;
         dialog.DontShowAgainCheckBox.IsVisible = false;
         // The hidden CancelButton carries IsCancel: move it to the visible OK
         // button so Escape still closes the dialog.
         dialog.CancelButton.IsVisible = false;
-        dialog.ConfirmButton.Content = "OK";
+        dialog.ConfirmButton.Content = "确定";
         dialog.ConfirmButton.IsCancel = true;
         dialog.ConfirmButton.IsDefault = true;
         await dialog.ShowAsync(owner);

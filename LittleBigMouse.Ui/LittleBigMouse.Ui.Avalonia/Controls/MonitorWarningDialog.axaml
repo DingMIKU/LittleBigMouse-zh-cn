@@ -36,7 +36,7 @@
 				           Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"/>
 				<TextBlock x:Name="Step1" TextWrapping="Wrap" FontSize="12"
 				           Foreground="{DynamicResource Lbm.Brushes.Text.Secondary}"
-				           Text="1. Right-click the desktop and choose Display settings (or open Settings &gt; System &gt; Display)."/>
+				           Text="1. 右键点击桌面并选择「显示设置」（或打开「设置 > 系统 > 显示」）。"/>
 				<TextBlock x:Name="Step2" TextWrapping="Wrap" FontSize="12"
 				           Foreground="{DynamicResource Lbm.Brushes.Text.Secondary}"
 				           Text="2. 选中已分离的显示器，在「多显示器」下选择「扩展桌面到该显示器」。在那里也可以修复分辨率和刷新率。"/>
@@ -57,7 +57,7 @@
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
 			<Button x:Name="CancelButton" IsDefault="True" IsCancel="True"
 			        MinWidth="90" HorizontalContentAlignment="Center"
-			        Click="OnCancelClick" Content="Cancel"/>
+			        Click="OnCancelClick" Content="取消"/>
 			<Button x:Name="ConfirmButton"
 			        MinWidth="90" HorizontalContentAlignment="Center"
 			        Click="OnConfirmClick" Content="分离"/>
