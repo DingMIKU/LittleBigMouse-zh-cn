@@ -8,10 +8,10 @@ public class LocationControlViewModelDesign : IDesignViewModel
 {
     public List<ListItem> AlgorithmList { get; } = new()
     {
-        new ("strait","Strait","Simple and highly CPU-efficient transition."),
-        new ("cross","Corner crossing","In direction-friendly manner, allows traversal through corners."),
+        new ("strait","直线","简单且 CPU 占用极低的过渡方式。"),
+        new ("cross","过拐角","按方向自然过渡，允许穿越屏幕拐角。"),
 
     };
 
-    public object SelectedAlgorithm { get; set; } = "Strait";
+    public object SelectedAlgorithm { get; set; } = "strait";
 }

@@ -119,67 +119,67 @@ public class MonitorDeviceConnection : DisplayDevice
       {
          // EnumDisplaySettings
          addValue("", "EnumDisplaySettings", null, true);
-         addValue("DisplayOrientation", Parent.CurrentMode?.DisplayOrientation.ToString() ?? "", null, false);
-         addValue("Position", Parent.CurrentMode?.Position.ToString() ?? "", null, false);
-         addValue("Pels", Parent.CurrentMode?.Pels.ToString() ?? "", null, false);
-         addValue("BitsPerPixel", Parent.CurrentMode?.BitsPerPixel.ToString() ?? "", null, false);
-         addValue("DisplayFrequency", Parent.CurrentMode?.DisplayFrequency.ToString() ?? "", null, false);
-         addValue("DisplayFlags", Parent.CurrentMode?.DisplayFlags.ToString() ?? "", null, false);
-         addValue("DisplayFixedOutput", Parent.CurrentMode?.DisplayFixedOutput.ToString() ?? "", null, false);
+         addValue("显示方向", Parent.CurrentMode?.DisplayOrientation.ToString() ?? "", null, false);
+         addValue("位置", Parent.CurrentMode?.Position.ToString() ?? "", null, false);
+         addValue("像素分辨率", Parent.CurrentMode?.Pels.ToString() ?? "", null, false);
+         addValue("色深", Parent.CurrentMode?.BitsPerPixel.ToString() ?? "", null, false);
+         addValue("刷新率", Parent.CurrentMode?.DisplayFrequency.ToString() ?? "", null, false);
+         addValue("显示标志", Parent.CurrentMode?.DisplayFlags.ToString() ?? "", null, false);
+         addValue("固定输出", Parent.CurrentMode?.DisplayFixedOutput.ToString() ?? "", null, false);
 
          // GetDeviceCaps
          addValue("", "GetDeviceCaps", null, true);
-         addValue("Size", Parent.Capabilities.Size.ToString(), null, false);
-         addValue("Res", Parent.Capabilities.Resolution.ToString(), null, false);
-         addValue("LogPixels", Parent.Capabilities.LogPixels.ToString(), null, false);
-         addValue("BitsPixel", Parent.Capabilities.BitsPixel.ToString(), null, false);
+         addValue("尺寸", Parent.Capabilities.Size.ToString(), null, false);
+         addValue("分辨率", Parent.Capabilities.Resolution.ToString(), null, false);
+         addValue("逻辑像素", Parent.Capabilities.LogPixels.ToString(), null, false);
+         addValue("色深(bits)", Parent.Capabilities.BitsPixel.ToString(), null, false);
          //AddValue("Color Planes", Monitor.Adapter.DeviceCaps.Planes.ToString());
-         addValue("Aspect", Parent.Capabilities.Aspect.ToString(), null, false);
+         addValue("宽高比", Parent.Capabilities.Aspect.ToString(), null, false);
          //AddValue("BltAlignment", Monitor.Adapter.DeviceCaps.BltAlignment.ToString());
 
          //GetDpiForMonitor
          addValue("", "GetDpiForMonitor", null, true);
-         addValue("EffectiveDpi", Parent.EffectiveDpi.ToString(), null, false);
-         addValue("AngularDpi", Parent.AngularDpi.ToString(), null, false);
-         addValue("RawDpi", Parent.RawDpi.ToString(), null, false);
+         addValue("有效 DPI", Parent.EffectiveDpi.ToString(), null, false);
+         addValue("角分辨率 DPI", Parent.AngularDpi.ToString(), null, false);
+         addValue("原始 DPI", Parent.RawDpi.ToString(), null, false);
 
          // GetMonitorInfo
          addValue("", "GetMonitorInfo", null, true);
-         addValue("Primary", Parent.Primary.ToString(), null, false);
-         addValue("MonitorArea", Parent.MonitorArea.ToString(), null, false);
-         addValue("WorkArea", Parent.WorkArea.ToString(), null, false);
+         addValue("主显示器", Parent.Primary.ToString(), null, false);
+         addValue("显示器区域", Parent.MonitorArea.ToString(), null, false);
+         addValue("工作区域", Parent.WorkArea.ToString(), null, false);
 
 
          //// EDID
          addValue("", "EDID", null, true);
-         addValue("ManufacturerCode", Monitor?.Edid?.ManufacturerCode, null, false);
-         addValue("ProductCode", Monitor?.Edid?.ProductCode, null, false);
-         addValue("Serial", Monitor?.Edid?.Serial, null, false);
-         addValue("Model", Monitor?.Edid?.Model, null, false);
-         addValue("SerialNo", Monitor?.Edid?.SerialNumber, null, false);
-         addValue("SizeInMm H", Monitor?.Edid?.PhysicalWidth.ToString(), null, false);
-         addValue("SizeInMm V", Monitor?.Edid?.PhysicalHeight.ToString(), null, false);
-         addValue("VideoInterface", Monitor?.Edid?.VideoInterface.ToString(), null, false);
+         addValue("制造商代码", Monitor?.Edid?.ManufacturerCode, null, false);
+         addValue("产品代码", Monitor?.Edid?.ProductCode, null, false);
+         addValue("序列号", Monitor?.Edid?.Serial, null, false);
+         addValue("型号", Monitor?.Edid?.Model, null, false);
+         addValue("完整序列号", Monitor?.Edid?.SerialNumber, null, false);
+         addValue("尺寸(mm) 宽", Monitor?.Edid?.PhysicalWidth.ToString(), null, false);
+         addValue("尺寸(mm) 高", Monitor?.Edid?.PhysicalHeight.ToString(), null, false);
+         addValue("视频接口", Monitor?.Edid?.VideoInterface.ToString(), null, false);
 
          // GetScaleFactorForMonitor
          addValue("", "GetScaleFactorForMonitor", null, true);
-         addValue("ScaleFactor", Parent.ScaleFactor.ToString(CultureInfo.CurrentCulture) ?? "", null, false);
+         addValue("缩放系数", Parent.ScaleFactor.ToString(CultureInfo.CurrentCulture) ?? "", null, false);
 
          // EnumDisplayDevices
          addValue("", "EnumDisplayDevices", null, true);
-         addValue("DeviceId", Parent.Id, null, false);
-         addValue("DeviceKey", Parent.DeviceKey, null, false);
-         addValue("DeviceString", Parent.DeviceString, null, false);
-         addValue("DeviceName", Parent.DeviceName, null, false);
-         addValue("StateFlags", Parent.State.ToString(), null, false);
+         addValue("设备 ID", Parent.Id, null, false);
+         addValue("设备注册表键", Parent.DeviceKey, null, false);
+         addValue("设备描述", Parent.DeviceString, null, false);
+         addValue("设备名", Parent.DeviceName, null, false);
+         addValue("状态标志", Parent.State.ToString(), null, false);
       }
 
       addValue("", "EnumDisplayDevices", null, true);
-      addValue("DeviceId", Id, null, false);
-      addValue("DeviceKey", DeviceKey, null, false);
-      addValue("DeviceString", DeviceString, null, false);
-      addValue("DeviceName", DeviceName, null, false);
-      addValue("StateFlags", State.ToString(), null, false);
+      addValue("设备 ID", Id, null, false);
+      addValue("设备注册表键", DeviceKey, null, false);
+      addValue("设备描述", DeviceString, null, false);
+      addValue("设备名", DeviceName, null, false);
+      addValue("状态标志", State.ToString(), null, false);
 
    }
    public override string ToString() => DeviceString;
