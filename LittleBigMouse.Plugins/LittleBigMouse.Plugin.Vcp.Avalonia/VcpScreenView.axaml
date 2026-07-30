@@ -203,7 +203,7 @@
             <Border Classes="card" IsVisible="{Binding ProbingVisibility}">
                 <StackPanel Orientation="Horizontal" Spacing="12">
                     <ProgressBar IsIndeterminate="True" Width="140" Height="4" VerticalAlignment="Center"/>
-                    <TextBlock Classes="rowLabel" Text="Probing DDC/CI…"/>
+                    <TextBlock Classes="rowLabel" Text="正在探测 DDC/CI…"/>
                 </StackPanel>
             </Border>
 
@@ -220,7 +220,7 @@
                         </Border>
                         <StackPanel Grid.Column="1" Spacing="0" VerticalAlignment="Center">
                             <TextBlock Classes="rowLabel" FontWeight="SemiBold" Text="{Binding Samsung.DeviceName}"/>
-                            <TextBlock Classes="cardTitle" Margin="0" Text="Samsung Tizen · local network remote"/>
+                            <TextBlock Classes="cardTitle" Margin="0" Text="Samsung Tizen · 局域网遥控"/>
                         </StackPanel>
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
                             <Border IsVisible="{Binding Samsung.Paired}" CornerRadius="10" Padding="8,3"
@@ -230,7 +230,7 @@
                             <Button Classes="compactAction" Width="34" Height="30" Padding="7"
                                     IsVisible="{Binding Samsung.Paired}"
                                     Command="{Binding Samsung.ToggleSetupCommand}"
-                                    ToolTip.Tip="Connection and macro settings">
+                                    ToolTip.Tip="连接和宏设置">
                                 <Path Data="{StaticResource Samsung.Icon.Settings}"/>
                             </Button>
                             <ProgressBar IsIndeterminate="True" Width="62" Height="3"
@@ -243,9 +243,9 @@
                                     IsVisible="{Binding Samsung.ShowSetup}">
                             <Border Classes="remoteInfo">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Classes="cardTitle" Margin="0" Text="NETWORK ADDRESS"/>
+                                    <TextBlock Classes="cardTitle" Margin="0" Text="网络地址"/>
                                     <TextBox MinHeight="34" FontSize="11" HorizontalAlignment="Stretch"
-                                             PlaceholderText="Monitor IPv4 address"
+                                             PlaceholderText="显示器 IPv4 地址"
                                              Text="{Binding Samsung.IpAddress, Mode=TwoWay}"
                                              IsEnabled="{Binding !Samsung.Busy}"/>
 
@@ -282,7 +282,7 @@
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
                                         <TextBlock Classes="cardTitle" Margin="0" Text="WI-FI MAC" VerticalAlignment="Center"/>
                                         <TextBox Grid.Column="1" MinHeight="28" FontSize="11"
-                                                 PlaceholderText="Detected automatically"
+                                                 PlaceholderText="自动检测"
                                                  Text="{Binding Samsung.MacAddress, Mode=TwoWay}"
                                                  IsEnabled="{Binding !Samsung.Busy}"/>
                                     </Grid>
@@ -290,7 +290,7 @@
                             </Border>
 
                             <Border Classes="remoteInfo">
-                                <Expander Classes="flat" Header="Picture macro · experimental">
+                                <Expander Classes="flat" Header="画面宏 · 实验性">
                                     <StackPanel Margin="0,8,0,0" Spacing="7">
                                         <TextBox FontSize="11" PlaceholderText="KEY_MENU,700,KEY_DOWN,KEY_ENTER"
                                                  Text="{Binding Samsung.PictureMacro, Mode=TwoWay}"
@@ -308,7 +308,7 @@
                             </Border>
 
                             <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.48" TextWrapping="Wrap"
-                                       Text="Picture settings are driven by remote-key macros; Tizen does not expose readable VCP values."/>
+                                       Text="画面设置通过遥控按键宏驱动；Tizen 不暴露可读的 VCP 值。"/>
                         </StackPanel>
 
                         <Border x:Name="SamsungRemote" Classes="remoteShell" Focusable="True">
@@ -317,7 +317,7 @@
                                     <Button Classes="remoteButton wake" HorizontalAlignment="Left"
                                             Command="{Binding Samsung.PowerOnCommand}"
                                             IsEnabled="{Binding !Samsung.Busy}"
-                                            ToolTip.Tip="Wake monitor">
+                                            ToolTip.Tip="唤醒显示器">
                                         <Path Data="{StaticResource Samsung.Icon.Power}"/>
                                     </Button>
                                     <TextBlock Grid.Column="1" Text="REMOTE" FontSize="9" LetterSpacing="2"
@@ -428,7 +428,7 @@
                                         IsEnabled="{Binding !Samsung.Busy}" ToolTip.Tip="Back">
                                     <Path Data="{StaticResource Samsung.Icon.Back}"/>
                                 </Button>
-                                <TextBlock Classes="keyboardHint" Text="Keyboard · arrows  Enter  Esc"/>
+                                <TextBlock Classes="keyboardHint" Text="键盘 · 方向键  Enter  Esc"/>
                             </StackPanel>
                         </Border>
                     </WrapPanel>
@@ -443,44 +443,44 @@
                 <StackPanel Spacing="10">
                     <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="9">
                         <Border Width="30" Height="30" CornerRadius="15" Background="#242FAE67"><Path Data="{StaticResource Samsung.Icon.Wifi}" Fill="#66D89A" Width="17" Height="17" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
-                        <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Classes="rowLabel" FontWeight="SemiBold" Text="Hisense VIDAA"/><TextBlock Classes="cardTitle" Margin="0" Text="Local network remote"/></StackPanel>
+                        <StackPanel Grid.Column="1" VerticalAlignment="Center"><TextBlock Classes="rowLabel" FontWeight="SemiBold" Text="海信 VIDAA"/><TextBlock Classes="cardTitle" Margin="0" Text="Local network remote"/></StackPanel>
                         <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="8"><Border IsVisible="{Binding Hisense.Paired}" CornerRadius="10" Padding="8,3" Background="#2438B870" BorderBrush="#526ADE9B" BorderThickness="1"><TextBlock Text="CONNECTED" FontSize="9" FontWeight="SemiBold" Foreground="#72D99C"/></Border><Button Classes="compactAction" Width="34" Height="30" Padding="7" IsVisible="{Binding Hisense.Paired}" Command="{Binding Hisense.ToggleSetupCommand}"><Path Data="{StaticResource Samsung.Icon.Settings}"/></Button></StackPanel>
                     </Grid>
                     <WrapPanel Orientation="Horizontal" HorizontalAlignment="Center">
                         <StackPanel Width="350" Margin="0,0,16,0" Spacing="9" IsVisible="{Binding Hisense.ShowSetup}">
                             <Border Classes="remoteInfo">
                                 <StackPanel Spacing="8">
-                                    <TextBlock Classes="cardTitle" Margin="0" Text="NETWORK ADDRESS"/>
+                                    <TextBlock Classes="cardTitle" Margin="0" Text="网络地址"/>
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
                                         <TextBox MinHeight="34" PlaceholderText="Projector IPv4 address" Text="{Binding Hisense.IpAddress, Mode=TwoWay}"/>
                                         <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.DiscoverCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="Discover"/>
                                     </Grid>
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                                        <TextBlock Classes="cardTitle" Margin="0" Text="CONTROLLER MAC" VerticalAlignment="Center"/>
-                                        <TextBox Grid.Column="1" MinHeight="28" IsReadOnly="True" PlaceholderText="Detected from the route" Text="{Binding Hisense.ControllerMacAddress}"/>
+                                        <TextBlock Classes="cardTitle" Margin="0" Text="控制器 MAC" VerticalAlignment="Center"/>
+                                        <TextBox Grid.Column="1" MinHeight="28" IsReadOnly="True" PlaceholderText="从路由自动检测" Text="{Binding Hisense.ControllerMacAddress}"/>
                                     </Grid>
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                                        <TextBlock Classes="cardTitle" Margin="0" Text="PROJECTOR MAC" VerticalAlignment="Center"/>
-                                        <TextBox Grid.Column="1" MinHeight="28" PlaceholderText="Optional · Wake-on-LAN only" Text="{Binding Hisense.MacAddress, Mode=TwoWay}"/>
+                                        <TextBlock Classes="cardTitle" Margin="0" Text="投影机 MAC" VerticalAlignment="Center"/>
+                                        <TextBox Grid.Column="1" MinHeight="28" PlaceholderText="可选 · 仅用于网络唤醒" Text="{Binding Hisense.MacAddress, Mode=TwoWay}"/>
                                     </Grid>
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                                        <TextBlock Classes="cardTitle" Margin="0" Text="VIDAA CERTIFICATE" VerticalAlignment="Center"/>
+                                        <TextBlock Classes="cardTitle" Margin="0" Text="VIDAA 证书" VerticalAlignment="Center"/>
                                         <TextBox Grid.Column="1" MinHeight="28" PlaceholderText="~/.config/LittleBigMouse/vidaa-client.p12" Text="{Binding Hisense.CertificatePath, Mode=TwoWay}"/>
                                     </Grid>
                                     <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
-                                        <Button Classes="compactAction" Command="{Binding Hisense.SaveCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="Save address"/>
-                                        <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.RequestPinCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="Request PIN"/>
+                                        <Button Classes="compactAction" Command="{Binding Hisense.SaveCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="保存地址"/>
+                                        <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.RequestPinCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="请求 PIN"/>
                                     </Grid>
                                     <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
-                                        <TextBox Text="{Binding Hisense.Pin, Mode=TwoWay}" PlaceholderText="PIN shown on projector"/>
+                                        <TextBox Text="{Binding Hisense.Pin, Mode=TwoWay}" PlaceholderText="投影机上显示的 PIN"/>
                                         <Button Grid.Column="1" Classes="compactAction" Command="{Binding Hisense.PairCommand}" IsEnabled="{Binding !Hisense.Busy}" Content="Pair"/>
                                     </Grid>
                                 </StackPanel>
                             </Border>
-                            <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.55" TextWrapping="Wrap" Text="Select Request PIN: the projector will display the VIDAA app pairing code. SupportView, HomeKit and ConnectLife PINs are not compatible."/>
+                            <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.55" TextWrapping="Wrap" Text="选择「请求 PIN」：投影机会显示 VIDAA 应用配对码。SupportView、HomeKit 和 ConnectLife 的 PIN 不兼容。"/>
                             <!-- Hisense protocol exploration: gated by the experimental option -->
                             <Border Classes="remoteInfo" IsVisible="{Binding ExperimentalEnabled}">
-                                <Expander Classes="flat" Header="Remote key macro · experimental">
+                                <Expander Classes="flat" Header="遥控按键宏 · 实验性">
                                     <StackPanel Margin="0,8,0,0" Spacing="7">
                                         <TextBox FontSize="11"
                                                  PlaceholderText="KEY_BRIGHTNESSUP,700,KEY_BRIGHTNESSDOWN"
@@ -495,14 +495,14 @@
                                             </StackPanel>
                                         </Button>
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.55" TextWrapping="Wrap"
-                                                   Text="Try raw KEY_* names. A number after a key sets its delay in milliseconds."/>
+                                                   Text="使用原始 KEY_* 名称。键名后的数字表示延迟（毫秒）。"/>
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.55" TextWrapping="Wrap"
-                                                   Text="Brightness candidates: KEY_BRIGHTNESSUP, KEY_BRIGHTNESSDOWN, KEY_BRIGHTNESS_CYCLE, KEY_BRIGHTNESS."/>
+                                                   Text="亮度候选：KEY_BRIGHTNESSUP、KEY_BRIGHTNESSDOWN、KEY_BRIGHTNESS_CYCLE、KEY_BRIGHTNESS。"/>
                                     </StackPanel>
                                 </Expander>
                             </Border>
                             <Border Classes="remoteInfo" IsVisible="{Binding ExperimentalEnabled}">
-                                <Expander Classes="flat" Header="Laser level · experimental">
+                                <Expander Classes="flat" Header="激光强度 · 实验性">
                                     <StackPanel Margin="0,8,0,0" Spacing="7">
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.65" TextWrapping="Wrap"
                                                    Text="The slider sends its 0–10 value as a raw numeric payload to this platform_service action."/>
@@ -514,22 +514,22 @@
                                             <Button Grid.Column="1" Classes="compactAction"
                                                     Command="{Binding Hisense.SendLaserTestCommand}"
                                                     IsEnabled="{Binding Hisense.Paired}"
-                                                    Content="Send value"/>
+                                                    Content="发送数值"/>
                                         </Grid>
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.5" TextWrapping="Wrap"
-                                                   Text="Candidates: changelaserluminance, changelaserbrightness, changeluminance, changebacklight, setlaserlevel, setlaserbrightness."/>
+                                                   Text="候选：changelaserluminance、changelaserbrightness、changeluminance、changebacklight、setlaserlevel、setlaserbrightness。"/>
                                     </StackPanel>
                                 </Expander>
                             </Border>
                             <Border Classes="remoteInfo" IsVisible="{Binding ExperimentalEnabled}">
-                                <Expander Classes="flat" Header="Picture setting · experimental">
+                                <Expander Classes="flat" Header="画面设置 · 实验性">
                                     <StackPanel Margin="0,8,0,0" Spacing="7">
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.65" TextWrapping="Wrap"
-                                                   Text="Ask the projector for its own menu catalogue before trying an ID. A named laser setting is selected automatically below."/>
+                                                   Text="在尝试 ID 之前先向投影机请求其自身的菜单目录。下方会自动选择命名的激光设置。"/>
                                         <Button Classes="compactAction" HorizontalAlignment="Stretch"
                                                 Command="{Binding Hisense.GetPictureSettingsCommand}"
                                                 IsEnabled="{Binding Hisense.Paired}"
-                                                Content="Read VIDAA picture settings"/>
+                                                Content="读取 VIDAA 画面设置"/>
                                         <TextBox MinHeight="160" MaxHeight="320" FontSize="11"
                                                  AcceptsReturn="True" TextWrapping="Wrap"
                                                  IsReadOnly="True"
@@ -554,17 +554,17 @@
                                         </Grid>
                                         <Button Classes="compactAction" HorizontalAlignment="Stretch"
                                                 Command="{Binding Hisense.SetPictureSettingCommand}"
-                                                IsEnabled="{Binding !Hisense.Busy}" Content="Send picture setting"/>
+                                                IsEnabled="{Binding !Hisense.Busy}" Content="发送画面设置"/>
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.5" TextWrapping="Wrap"
-                                                   Text="Known IDs: 4 picture mode, 6 contrast, 7 software brightness. Avoid 50: it resets picture settings on some models."/>
+                                                   Text="已知 ID：4 图像模式、6 对比度、7 软件亮度。避免使用 50：部分机型上会重置画面设置。"/>
                                     </StackPanel>
                                 </Expander>
                             </Border>
                             <Border Classes="remoteInfo" IsVisible="{Binding ExperimentalEnabled}">
-                                <Expander Classes="flat" Header="MQTT learn · picture settings">
+                                <Expander Classes="flat" Header="MQTT 学习 · 画面设置">
                                     <StackPanel Margin="0,8,0,0" Spacing="7">
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.65" TextWrapping="Wrap"
-                                                   Text="Start the continuous listener, then send picture settings or use the physical remote. Newest messages appear immediately at the top."/>
+                                                   Text="启动持续监听，然后发送画面设置或使用实体遥控。最新的消息会立即显示在顶部。"/>
                                         <StackPanel Orientation="Horizontal" Spacing="6">
                                             <Button Classes="compactAction"
                                                     Command="{Binding Hisense.CaptureTrafficCommand}"
@@ -578,7 +578,7 @@
                                                  IsReadOnly="True"
                                                  Text="{Binding Hisense.CapturedTraffic}"/>
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.5" TextWrapping="Wrap"
-                                                   Text="Look for platform_service/data/picturesetting and its menu_id. Retained snapshots, duplicates, pairing messages and tokens are filtered and never saved."/>
+                                                   Text="查找 platform_service/data/picturesetting 及其 menu_id。保留的快照、重复消息、配对消息和令牌会被过滤，永远不会保存。"/>
                                     </StackPanel>
                                 </Expander>
                             </Border>
@@ -588,7 +588,7 @@
                                 <Grid ColumnDefinitions="*,Auto,*">
                                     <Button Classes="remoteButton wake" HorizontalAlignment="Left"
                                             Command="{Binding Hisense.PowerOnCommand}" IsEnabled="{Binding !Hisense.Busy}"
-                                            ToolTip.Tip="Wake projector">
+                                            ToolTip.Tip="唤醒投影机">
                                         <Path Data="{StaticResource Samsung.Icon.Power}"/>
                                     </Button>
                                     <TextBlock Grid.Column="1" Text="REMOTE" FontSize="9" LetterSpacing="2"
@@ -674,7 +674,7 @@
                                             Value="{Binding Hisense.Volume, Mode=TwoWay}"
                                             IsEnabled="{Binding Hisense.Paired}"
                                             VerticalAlignment="Center"
-                                            ToolTip.Tip="Absolute volume · 0–100"/>
+                                            ToolTip.Tip="绝对音量 · 0–100"/>
                                     <Border Grid.Column="2" MinWidth="34" Height="25" Padding="6,0"
                                             CornerRadius="7" BorderThickness="1"
                                             BorderBrush="#30808080" Background="#14FFFFFF">
@@ -692,7 +692,7 @@
                                             Value="{Binding Hisense.LaserLevel, Mode=TwoWay}"
                                             IsEnabled="{Binding Hisense.Paired}"
                                             VerticalAlignment="Center"
-                                            ToolTip.Tip="Experimental laser level · 0–10"/>
+                                            ToolTip.Tip="实验性激光强度 · 0–10"/>
                                     <Border Grid.Column="2" MinWidth="34" Height="25" Padding="6,0"
                                             CornerRadius="7" BorderThickness="1"
                                             BorderBrush="#30808080" Background="#14FFFFFF">
@@ -728,7 +728,7 @@
                                         IsEnabled="{Binding !Hisense.Busy}" ToolTip.Tip="Back">
                                     <Path Data="{StaticResource Samsung.Icon.Back}"/>
                                 </Button>
-                                <TextBlock Classes="keyboardHint" Text="Keyboard · arrows  Enter  Esc"/>
+                                <TextBlock Classes="keyboardHint" Text="键盘 · 方向键  Enter  Esc"/>
                             </StackPanel>
                         </Border>
                     </WrapPanel>
@@ -746,8 +746,8 @@
                             <ToggleButton Grid.Column="1" FontSize="11" Padding="6,2"
                                           VerticalAlignment="Top"
                                           IsChecked="{Binding Vcp.LiveRead, Mode=TwoWay}"
-                                          ToolTip.Tip="Follow changes made on the monitor's own menu: re-read all levels every second, for two minutes.">
-                                <TextBlock Text="Live read"/>
+                                          ToolTip.Tip="跟随显示器自身菜单的更改：每秒钟重新读取所有数值，持续两分钟。">
+                                <TextBlock Text="实时读取"/>
                             </ToggleButton>
                         </Grid>
                         <StackPanel Orientation="Horizontal" Spacing="6">
@@ -829,7 +829,7 @@
 
                             <StackPanel Orientation="Horizontal" Spacing="14" Margin="0,0,0,4">
                                 <StackPanel>
-                                    <TextBlock Classes="faderLabel" HorizontalAlignment="Left" Margin="0,0,0,2" Text="White point (K)"/>
+                                    <TextBlock Classes="faderLabel" HorizontalAlignment="Left" Margin="0,0,0,2" Text="白点 (K)"/>
                                     <NumericUpDown Width="130" FontSize="12"
                                                    Minimum="2500" Maximum="10000" Increment="100"
                                                    FormatString="0"
@@ -863,10 +863,10 @@
                                 <StackPanel VerticalAlignment="Bottom">
                                     <CheckBox FontSize="12" MinHeight="24"
                                               IsChecked="{Binding UseCustomSettings, Mode=TwoWay}"
-                                              Content="Monitor-specific settings"/>
+                                              Content="显示器特定设置"/>
                                     <CheckBox FontSize="12" MinHeight="24"
                                               IsChecked="{Binding TestPairs, Mode=TwoWay}"
-                                              Content="Test channel pairs"/>
+                                              Content="测试通道对"/>
                                 </StackPanel>
                             </StackPanel>
 
@@ -907,13 +907,13 @@
                             </ItemsControl>
 
                             <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
-                                <Button Content="Tune white point" FontSize="12" Padding="10,4"
+                                <Button Content="调整白点" FontSize="12" Padding="10,4"
                                         Command="{Binding ProbeBrightnessCommand}"
                                         IsVisible="{Binding !TuneRunning}"/>
                                 <Button Content="Stop" FontSize="12" Padding="10,4"
                                         Command="{Binding StopTuneCommand}"
                                         IsVisible="{Binding TuneRunning}"/>
-                                <Button Content="Clear data" FontSize="12" Padding="10,4"
+                                <Button Content="清空数据" FontSize="12" Padding="10,4"
                                         Command="{Binding ClearLutCommand}"
                                         IsVisible="{Binding !TuneRunning}"/>
                                 <TextBlock Classes="rowLabel" Text="{Binding ArgyllProbe.Message}"/>
@@ -927,15 +927,15 @@
             <!-- No DDC channel -->
             <Border Classes="card" IsVisible="{Binding AnywayVisibility}">
                 <StackPanel Spacing="8" HorizontalAlignment="Center" Margin="0,6">
-                    <TextBlock Classes="rowLabel" Text="DDC/CI not available on this monitor." HorizontalAlignment="Center"/>
+                    <TextBlock Classes="rowLabel" Text="此显示器不支持 DDC/CI。" HorizontalAlignment="Center"/>
                     <Button Content="Try anyway" Command="{Binding AnywayCommand}" HorizontalAlignment="Center"/>
                 </StackPanel>
             </Border>
 
-            <!-- Test patterns -->
+            <!-- 测试图案 -->
             <Border Classes="card">
                 <StackPanel>
-                    <TextBlock Classes="cardTitle" Text="Test patterns"/>
+                    <TextBlock Classes="cardTitle" Text="测试图案"/>
                     <ItemsControl ItemsSource="{Binding TestPatterns}">
                         <ItemsControl.ItemsPanel>
                             <ItemsPanelTemplate>

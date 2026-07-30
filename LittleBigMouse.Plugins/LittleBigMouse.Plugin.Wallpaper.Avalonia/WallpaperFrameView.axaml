@@ -36,7 +36,7 @@
 		<StackPanel Spacing="8" MinWidth="160">
 
 			<StackPanel Orientation="Horizontal" Spacing="12">
-				<RadioButton Content="Per screen" IsChecked="{Binding IsPerScreenMode}" />
+				<RadioButton Content="每屏" IsChecked="{Binding IsPerScreenMode}" />
 				<RadioButton Content="Span" IsChecked="{Binding IsSpanMode}" />
 			</StackPanel>
 
@@ -77,7 +77,7 @@
 					Click="OnPickSpanImage"
 					HorizontalAlignment="Stretch" />
 				<TextBlock
-					Text="One image across all screens, sliced to match the physical layout."
+					Text="一张图像跨所有屏幕，按物理布局切片。"
 					FontSize="10"
 					Opacity="0.7"
 					TextWrapping="Wrap"

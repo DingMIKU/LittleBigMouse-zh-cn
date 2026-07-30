@@ -33,10 +33,10 @@
 
     <UserControl.ContextMenu>
         <ContextMenu>
-            <MenuItem Header="Place from windows config" Command="{Binding MonitorsPresenter.ResetLocationsFromSystem}"/>
-            <MenuItem Header="Apply layout to system config" Command="{Binding MonitorsPresenter.ApplyLocationsToSystem}" CommandParameter="{Binding $parent[Window]}"/>
+            <MenuItem Header="从 Windows 配置应用" Command="{Binding MonitorsPresenter.ResetLocationsFromSystem}"/>
+            <MenuItem Header="应用布局到系统配置" Command="{Binding MonitorsPresenter.ApplyLocationsToSystem}" CommandParameter="{Binding $parent[Window]}"/>
             <Separator />
-            <MenuItem Header="Reset Size" Command="{Binding MonitorsPresenter.ResetSizesFromSystem}" Click="ResetSize_Click"/>
+            <MenuItem Header="重置大小" Command="{Binding MonitorsPresenter.ResetSizesFromSystem}" Click="ResetSize_Click"/>
         </ContextMenu>
     </UserControl.ContextMenu>
 

@@ -47,11 +47,11 @@
 				<ToolTip.Tip>Export layout</ToolTip.Tip>
 				<Button.Flyout>
 					<MenuFlyout Placement="TopEdgeAlignedLeft">
-						<MenuItem Header="Export layout..." Click="ExportLayout_Click"/>
+						<MenuItem Header="导出布局..." Click="ExportLayout_Click"/>
 						<MenuItem Header="Copy layout" Click="CopyLayout_Click"/>
-						<MenuItem Header="Open virtual layout..." Click="OpenVirtualLayout_Click"
+						<MenuItem Header="打开虚拟布局..." Click="OpenVirtualLayout_Click"
 						          IsVisible="{Binding Model.Options.DebugTools, FallbackValue=False}"
-						          ToolTip.Tip="View a layout exported by another user, without the hardware. Display only: it cannot be loaded as your own layout."/>
+						          ToolTip.Tip="查看其他用户导出的布局（无需硬件支持）。仅供显示：不能作为你自己的布局加载。"/>
 					</MenuFlyout>
 				</Button.Flyout>
 				<Panel>

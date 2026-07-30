@@ -57,7 +57,7 @@ Root: HKLM32; Subkey: "Software\Microsoft\Windows\CurrentVersion\Uninstall\Littl
 Name: "{group}\Little Big Mouse"; Filename: "{app}\LittleBigMouse.Ui.Avalonia.exe"
 
 [Run]
-Filename: {app}\LittleBigMouse.Ui.Avalonia.exe; Description: Run Application; Flags: postinstall nowait skipifsilent runascurrentuser
+Filename: {app}\LittleBigMouse.Ui.Avalonia.exe; Description: 运行程序; Flags: postinstall nowait skipifsilent runascurrentuser
 
 [Code]
 var
@@ -143,8 +143,8 @@ begin
   if (CurPageID = wpReady) and not DotNet10RuntimeInstalled then begin
     if not InstallDotNetRuntime then
       SuppressibleMsgBox(
-        'Setup could not install the .NET 10 Runtime (x64), which Little Big Mouse requires.'#13#10 +
-        'The application will be installed but will not start until you install the runtime from:'#13#10 +
+        '安装程序无法自动安装 .NET 10 Runtime (x64)，这是 Little Big Mouse 运行所需。'#13#10 +
+        '应用程序文件已复制，但在安装运行时之前无法启动。请从以下地址下载运行时：'#13#10 +
         'https://dotnet.microsoft.com/download/dotnet/10.0',
         mbError, MB_OK, IDOK);
   end;

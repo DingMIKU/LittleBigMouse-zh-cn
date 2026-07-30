@@ -26,7 +26,7 @@
 
     <icons:IconView HorizontalAlignment="Center" Margin="0,0,0,20" Path="Icon/lbm_logo" Height="50"/>
 
-    <TextBlock HorizontalAlignment="Center" Margin="0,0,0,20"  FontStyle="Italic" Text="DPI Aware mouse move across screens for Windows 10 / 11" TextWrapping="Wrap" FontSize="15"/>
+    <TextBlock HorizontalAlignment="Center" Margin="0,0,0,20"  FontStyle="Italic" Text="在 Windows 10 / 11 上以 DPI 感知方式在屏幕间移动鼠标" TextWrapping="Wrap" FontSize="15"/>
 
     </StackPanel>
 </UserControl>

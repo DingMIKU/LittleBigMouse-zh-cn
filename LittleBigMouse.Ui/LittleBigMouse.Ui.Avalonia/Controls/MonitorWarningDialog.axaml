@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="LittleBigMouse.Ui.Avalonia.Controls.MonitorWarningDialog"
-        Title="Detach monitor"
+        Title="分离显示器"
         Width="500"
         SizeToContent="Height"
         CanResize="False"
@@ -16,7 +16,7 @@
 			      Fill="#E0A030" Width="26" Height="26" Stretch="Uniform"
 			      VerticalAlignment="Center"/>
 			<TextBlock x:Name="HeadingText"
-			           Text="Detach this monitor from the desktop?"
+			           Text="要将此显示器从桌面分离吗？"
 			           FontSize="16" FontWeight="SemiBold"
 			           Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"
 			           VerticalAlignment="Center" TextWrapping="Wrap"/>
@@ -24,14 +24,14 @@
 
 		<TextBlock x:Name="BodyText" TextWrapping="Wrap" FontSize="13"
 		           Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"
-		           Text="Windows will stop using this monitor: its screen will go black immediately. This change is kept after a restart, and reattaching it from LittleBigMouse does not always succeed."/>
+		           Text="Windows 将停止使用此显示器：屏幕会立即变黑。此更改在重启后仍然保留，从 LittleBigMouse 重新附加并不总是成功。"/>
 
 		<Border Background="{DynamicResource Lbm.Brushes.Card.Background}"
 		        BorderBrush="{DynamicResource Lbm.Brushes.Card.Border}"
 		        BorderThickness="1" CornerRadius="6" Padding="14,10">
 			<StackPanel Spacing="6">
 				<TextBlock x:Name="RecoveryTitle"
-				           Text="To get the monitor back with Windows:"
+				           Text="在 Windows 中恢复该显示器："
 				           FontSize="13" FontWeight="SemiBold"
 				           Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"/>
 				<TextBlock x:Name="Step1" TextWrapping="Wrap" FontSize="12"
@@ -39,20 +39,20 @@
 				           Text="1. Right-click the desktop and choose Display settings (or open Settings &gt; System &gt; Display)."/>
 				<TextBlock x:Name="Step2" TextWrapping="Wrap" FontSize="12"
 				           Foreground="{DynamicResource Lbm.Brushes.Text.Secondary}"
-				           Text="2. Select the detached monitor, then under Multiple displays choose 'Extend desktop to this display'. There you can also fix the resolution and refresh rate."/>
+				           Text="2. 选中已分离的显示器，在「多显示器」下选择「扩展桌面到该显示器」。在那里也可以修复分辨率和刷新率。"/>
 				<TextBlock x:Name="Step3" TextWrapping="Wrap" FontSize="12"
 				           Foreground="{DynamicResource Lbm.Brushes.Text.Secondary}"
-				           Text="3. If it is not listed, click 'Detect other display' there, or press Win+P and choose 'Extend'."/>
+				           Text="3. 如果未列出，点击「检测其他显示器」，或按 Win+P 选择「扩展」。"/>
 			</StackPanel>
 		</Border>
 
 		<CheckBox x:Name="DontShowAgainCheckBox" FontSize="13"
 		          Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"
-		          Content="Don't show this warning again"/>
+		          Content="不再显示此警告"/>
 
 		<CheckBox x:Name="ScaleCheckBox" FontSize="13" IsVisible="False"
 		          Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"
-		          Content="Also adjust display scales to match physical sizes"/>
+		          Content="同时调整显示缩放以匹配物理尺寸"/>
 
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
 			<Button x:Name="CancelButton" IsDefault="True" IsCancel="True"
@@ -60,7 +60,7 @@
 			        Click="OnCancelClick" Content="Cancel"/>
 			<Button x:Name="ConfirmButton"
 			        MinWidth="90" HorizontalContentAlignment="Center"
-			        Click="OnConfirmClick" Content="Detach"/>
+			        Click="OnConfirmClick" Content="分离"/>
 		</StackPanel>
 
 	</StackPanel>

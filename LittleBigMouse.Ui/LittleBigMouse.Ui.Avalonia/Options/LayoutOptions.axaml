@@ -19,10 +19,10 @@
 					           VerticalAlignment="Center"/>
 					<Border Grid.Column="1" Classes="Badge Success"
 					        IsVisible="{Binding Model.Elevated, FallbackValue=false}"
-					        ToolTip.Tip="LittleBigMouse is running with elevated privileges and can work over elevated apps.">
+					        ToolTip.Tip="LittleBigMouse 正以管理员权限运行，可对以管理员身份启动的应用生效。">
 						<StackPanel Orientation="Horizontal" Spacing="6">
 							<Path Data="{StaticResource Lbm.Icon.Shield}" Width="12" Height="12" Stretch="Uniform" VerticalAlignment="Center"/>
-							<TextBlock Text="Running elevated" VerticalAlignment="Center"/>
+							<TextBlock Text="已以管理员运行" VerticalAlignment="Center"/>
 						</StackPanel>
 					</Border>
 				</Grid>
@@ -55,8 +55,8 @@
 
 					<Border Classes="SettingCard">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Update}"
-						                     Header="Check for updates automatically"
-						                     Description="Look for new versions online in the background">
+						                     Header="自动检查更新"
+						                     Description="在后台联网检查新版本">
 							<ToggleSwitch IsChecked="{Binding Model.AutoUpdate, FallbackValue=false, Mode=TwoWay}"/>
 						</controls:SettingRow>
 					</Border>
@@ -64,19 +64,19 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Startup}"
-							                     Header="Load at startup"
-							                     Description="Start LittleBigMouse when you sign in">
+							                     Header="开机自启"
+							                     Description="登录时启动 LittleBigMouse">
 								<ToggleSwitch IsChecked="{Binding Model.LoadAtStartup, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
 							<Border Classes="SettingSeparator"/>
 							<controls:SettingRow Classes="Sub"
-							                     Header="Start minimized to tray">
+							                     Header="启动时最小化到托盘">
 								<ToggleSwitch IsChecked="{Binding Model.StartMinimized, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
 							<Border Classes="SettingSeparator"/>
 							<controls:SettingRow Classes="Sub"
-							                     Header="Hide tray icon"
-							                     Description="Reopen the window by launching LittleBigMouse again">
+							                     Header="隐藏托盘图标"
+							                     Description="再次启动 LittleBigMouse 即可重新打开窗口">
 								<ToggleSwitch IsChecked="{Binding Model.HideTrayIcon, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
 						</StackPanel>
@@ -84,8 +84,8 @@
 
 					<Border Classes="SettingCard">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Shield}"
-						                     Header="Start with elevated privileges"
-						                     Description="Keeps working over elevated apps (admin accounts only; one UAC prompt on manual launch, none at logon)">
+						                     Header="以管理员权限启动"
+						                     Description="对以管理员身份运行的应用也生效（仅管理员账户；手动启动会有一次 UAC 提示，登录自启无）">
 							<ToggleSwitch IsChecked="{Binding Model.StartElevated, FallbackValue=false, Mode=TwoWay}"/>
 						</controls:SettingRow>
 					</Border>
@@ -93,10 +93,10 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Priority}"
-							                     Header="Daemon priority"
-							                     Description="Process priority of the mouse engine"/>
+							                     Header="守护进程优先级"
+							                     Description="鼠标引擎的进程优先级"/>
 							<Border Classes="SettingSeparator"/>
-							<controls:SettingRow Classes="Sub" Header="While active (hooked)">
+							<controls:SettingRow Classes="Sub" Header="活动时（已挂载）">
 								<ComboBox ItemsSource="{Binding PriorityList}"
 								          SelectedItem="{Binding SelectedPriority}">
 									<ComboBox.ItemTemplate>
@@ -109,7 +109,7 @@
 								</ComboBox>
 							</controls:SettingRow>
 							<Border Classes="SettingSeparator"/>
-							<controls:SettingRow Classes="Sub" Header="While inactive (unhooked)">
+							<controls:SettingRow Classes="Sub" Header="空闲时（未挂载）">
 								<ComboBox ItemsSource="{Binding PriorityList}"
 								          SelectedItem="{Binding SelectedPriorityUnhooked}">
 									<ComboBox.ItemTemplate>
@@ -126,8 +126,8 @@
 
 					<Border Classes="SettingCard">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Vcp}"
-						                     Header="Enable VCP monitor control"
-						                     Description="Brightness, contrast, inputs and smart-TV remotes over DDC/CI (adds a panel per monitor)">
+						                     Header="启用 VCP 显示器控制"
+						                     Description="通过 DDC/CI 控制亮度、对比度、输入源和智能电视遥控（每个显示器添加一个面板）">
 							<ToggleSwitch IsChecked="{Binding Model.VcpControl, FallbackValue=false, Mode=TwoWay}"/>
 						</controls:SettingRow>
 					</Border>
@@ -136,16 +136,16 @@
 					<Border Classes="SettingCard" Margin="24,0,0,0"
 					        IsVisible="{Binding Model.VcpControl, FallbackValue=false}">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Experimental}"
-						                     Header="Enable experimental features"
-						                     Description="Argyll color calibration and smart-TV remote test tools in the VCP panel">
+						                     Header="启用实验性功能"
+						                     Description="Argyll 颜色校准和智能电视遥控测试工具（位于 VCP 面板）">
 							<ToggleSwitch IsChecked="{Binding Model.ExperimentalFeatures, FallbackValue=false, Mode=TwoWay}"/>
 						</controls:SettingRow>
 					</Border>
 
 					<Border Classes="SettingCard">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Debug}"
-						                     Header="Activate debug tools"
-						                     Description="Extra tools for troubleshooting, like viewing exported layouts">
+						                     Header="启用调试工具"
+						                     Description="额外的故障排查工具，例如查看导出的布局">
 							<ToggleSwitch IsChecked="{Binding Model.DebugTools, FallbackValue=false, Mode=TwoWay}"/>
 						</controls:SettingRow>
 					</Border>
@@ -155,8 +155,8 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Algorithm}"
-							                     Header="Crossing algorithm"
-							                     Description="How the cursor jumps between screens"/>
+							                     Header="跨越算法"
+							                     Description="光标在屏幕间如何跳转"/>
 							<!-- AutoScrollToSelectedItem off: these lists hold two or three cards and are
 							     visible whole, so scrolling to the selection buys nothing — but the request
 							     travels up to the settings scroller, which then opens the panel part-way
@@ -181,8 +181,8 @@
 
 					<Border Classes="SettingCard">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Ruler}"
-						                     Header="Max travel distance"
-						                     Description="Maximum crossing jump, in pixels">
+						                     Header="最大移动距离"
+						                     Description="跨越最大跳跃距离（像素）">
 							<NumericUpDown Minimum="{Binding Model.MinimalMaxTravelDistance, FallbackValue=0}"
 							               Increment="10"
 							               Value="{Binding Model.MaxTravelDistance, FallbackValue=200}"
@@ -193,16 +193,16 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Gamepad}"
-							                     Header="Pause in games"
-							                     Description="Pause crossing while a game captures the mouse"
-							                     ToolTip.Tip="While a game captures the mouse (hidden or confined cursor), LBM pauses so the game gets clean relative input. Turn off if LBM wrongly stays paused: some apps hide or confine the cursor without being games.">
+							                     Header="游戏中暂停"
+							                     Description="游戏捕获鼠标时暂停跨越"
+							                     ToolTip.Tip="当游戏捕获鼠标时（光标被隐藏或受限），LBM 会暂停以让游戏获得干净的相对输入。如果 LBM 误判为暂停可关闭此选项：有些应用会隐藏或限制光标但并非游戏。">
 								<ToggleSwitch IsChecked="{Binding Model.FreelookEnabled, FallbackValue=true, Mode=TwoWay}"/>
 							</controls:SettingRow>
 							<Border Classes="SettingSeparator"/>
 							<controls:SettingRow Classes="Sub"
-							                     Header="Detection interval"
-							                     Description="Re-check mouse capture while gaming, in ms"
-							                     ToolTip.Tip="Lower values react faster, 0 checks on every mouse event."
+							                     Header="检测间隔"
+							                     Description="游戏中重新检查鼠标捕获的间隔（毫秒）"
+							                     ToolTip.Tip="数值越小反应越快，0 表示每次鼠标事件都检查。"
 							                     IsEnabled="{Binding Model.FreelookEnabled, FallbackValue=true}">
 								<NumericUpDown Minimum="0" Maximum="1000" Increment="10"
 								               Value="{Binding Model.FreelookCheckInterval, FallbackValue=100}"
@@ -214,14 +214,14 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.LoopH}"
-							                     Header="Horizontal loop"
-							                     Description="Re-enter from the opposite side"
+							                     Header="水平循环"
+							                     Description="从对侧重新进入"
 							                     IsEnabled="{Binding Model.LoopAllowed, FallbackValue=false}">
 								<ToggleSwitch IsChecked="{Binding Model.LoopX, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
 							<Border Classes="SettingSeparator"/>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.LoopV}"
-							                     Header="Vertical loop"
+							                     Header="垂直循环"
 							                     IsEnabled="{Binding Model.LoopAllowed, FallbackValue=false}">
 								<ToggleSwitch IsChecked="{Binding Model.LoopY, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
@@ -231,18 +231,18 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Mouse}"
-							                     Header="Adjust pointer speed"
-							                     Description="Keep speed consistent across DPI"
+							                     Header="调整指针速度"
+							                     Description="在不同 DPI 间保持速度一致"
 							                     IsEnabled="{Binding AdjustSpeedAllowed, FallbackValue=false}"
-							                     ToolTip.Tip="Adjust the pointer speed when the system doesn't consider the screens ratio.">
+							                     ToolTip.Tip="当系统未考虑屏幕比例时调整指针速度">
 								<ToggleSwitch IsChecked="{Binding Model.AdjustSpeed, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
 							<Border Classes="SettingSeparator"/>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Pointer}"
-							                     Header="Adjust pointer size"
-							                     Description="Keep size consistent across DPI"
+							                     Header="调整指针大小"
+							                     Description="在不同 DPI 间保持大小一致"
 							                     IsEnabled="{Binding AdjustPointerAllowed, FallbackValue=false}"
-							                     ToolTip.Tip="Adjust the pointer size when the system doesn't consider the screens ratio.">
+							                     ToolTip.Tip="当系统未考虑屏幕比例时调整指针大小">
 								<ToggleSwitch IsChecked="{Binding Model.AdjustPointer, Mode=TwoWay, FallbackValue=false}"/>
 							</controls:SettingRow>
 						</StackPanel>
@@ -267,14 +267,14 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Overlap}"
-							                     Header="Allow overlaps"
-							                     Description="Screens may overlap in the layout">
+							                     Header="允许重叠"
+							                     Description="屏幕在布局中可重叠">
 								<ToggleSwitch IsChecked="{Binding Model.AllowOverlaps, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
 							<Border Classes="SettingSeparator"/>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Gap}"
-							                     Header="Allow discontinuity"
-							                     Description="Gaps between monitors are allowed">
+							                     Header="允许不连续"
+							                     Description="显示器之间允许有空隙">
 								<ToggleSwitch IsChecked="{Binding Model.AllowDiscontinuity, FallbackValue=false, Mode=TwoWay}"/>
 							</controls:SettingRow>
 						</StackPanel>
@@ -283,8 +283,8 @@
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Ruler}"
-							                     Header="Border values"
-							                     Description="Where each monitor's bezel borders are stored"/>
+							                     Header="边框值"
+							                     Description="每台显示器边框的存储位置"/>
 							<!-- AutoScrollToSelectedItem off: these lists hold two or three cards and are
 							     visible whole, so scrolling to the selection buys nothing — but the request
 							     travels up to the settings scroller, which then opens the panel part-way
@@ -309,19 +309,19 @@
 
 					<Border Classes="SettingCard">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Warning}"
-						                     Header="Warn before monitor actions"
-						                     Description="Ask for confirmation before attaching, detaching or making a monitor primary">
+						                     Header="显示器操作前警告"
+						                     Description="在附加、分离或设为主显示器前请求确认">
 							<ToggleSwitch IsChecked="{Binding Model.ShowMonitorActionWarning, FallbackValue=true, Mode=TwoWay}"/>
 						</controls:SettingRow>
 					</Border>
 
-					<TextBlock Classes="SectionHeader" Text="Excluded processes"/>
+					<TextBlock Classes="SectionHeader" Text="排除的进程"/>
 
 					<Border Classes="SettingCard">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Excluded}"
-							                     Header="LBM pauses when these apps are focused"
-							                     Description="Add a process name or pattern"/>
+							                     Header="这些应用获得焦点时 LBM 暂停"
+							                     Description="添加进程名或匹配模式"/>
 
 							<ListBox Classes="ProcessList"
 							         ItemsSource="{Binding Model.ExcludedList}"
@@ -342,7 +342,7 @@
 							</ListBox>
 
 							<Grid ColumnDefinitions="*,Auto" Margin="14,6,14,12">
-								<TextBox Watermark="game.exe or pattern"
+								<TextBox Watermark="game.exe 或匹配模式"
 								         Text="{Binding Pattern, UpdateSourceTrigger=PropertyChanged}"
 								         FontSize="13"/>
 								<Button Grid.Column="1" Margin="8,0,0,0"
@@ -351,14 +351,14 @@
 
 							<Button HorizontalAlignment="Left" Margin="14,0,14,12"
 							        Command="{Binding AddDefaultsCommand}"
-							        Content="Add defaults"
-							        ToolTip.Tip="Add the built-in default exclusions (Epic, Steam, Riot, Xbox game folders) that aren't already in the list"/>
+							        Content="添加默认"
+							        ToolTip.Tip="添加内置的默认排除（Epic、Steam、Riot、Xbox 游戏目录）中尚未包含的项"/>
 
 							<Border Classes="SettingSeparator"/>
 
 							<controls:SettingRow Classes="Sub"
-							                     Header="Seen processes"
-							                     Description="Click one to use it as pattern"/>
+							                     Header="见过的进程"
+							                     Description="点击以作为匹配模式"/>
 							<ListBox Classes="ProcessList"
 							         ItemsSource="{Binding SeenProcesses}"
 							         SelectedValue="{Binding SelectedSeenProcess}"
