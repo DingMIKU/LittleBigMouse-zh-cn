@@ -248,7 +248,9 @@ public class ApplicationUpdaterViewModel : ViewModel, IApplicationUpdater
                 continue;
 
             NewVersion = onlineVersion;
-            Message = release["body"]?.ToString() ?? "";
+            var body = release["body"]?.ToString() ?? "";
+            // 在汉化版里把英文 release notes 翻译成中文；查不到的版本保持原文
+            Message = LocalizedReleaseNotes.Translate(onlineVersion, body);
             Url = assets[0]?["browser_download_url"]?.ToString() ?? "";
             return;
         }
