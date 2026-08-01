@@ -66,10 +66,10 @@ public partial class UnsavedChangesDialog : Window
         var dialog = new UnsavedChangesDialog();
 
         dialog.BodyText.Text = leaving
-            ? "Your changes to the layout will be lost. The mouse engine keeps the layout you last applied."
-            : "Your changes stay in LittleBigMouse and come back with the window, but they are not saved: they are lost if LittleBigMouse exits or the computer restarts. The mouse engine keeps the layout you last applied.";
+            ? "对布局所做的修改将会丢失。鼠标引擎会保留您上次应用的布局。"
+            : "您对布局所做的修改会保留在 LittleBigMouse 中，并随窗口一起恢复，但不会被保存：如果 LittleBigMouse 退出或电脑重启，修改就会丢失。鼠标引擎会保留您上次应用的布局。";
 
-        dialog.ContinueButton.Content = leaving ? "Lose changes" : "Keep unsaved";
+        dialog.ContinueButton.Content = leaving ? "放弃修改" : "保留未保存";
 
         dialog.SaveButton.IsVisible = canSave;
         dialog.SaveNote.IsVisible = canSave;

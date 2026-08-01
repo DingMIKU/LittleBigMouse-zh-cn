@@ -36,8 +36,8 @@
 			        Margin="16,10,16,0">
 				<controls:SettingRow Icon="{StaticResource Lbm.Icon.Coffee}"
 				                     Classes.Compact="{Binding #SettingsScroll.Offset, Converter={x:Static controls:ScrollConverters.IsScrolled}}"
-				                     Header="Support LittleBigMouse"
-				                     Description="Free and open source — if it's useful to you, consider buying me a coffee">
+				                     Header="支持 LittleBigMouse"
+				                     Description="免费开源项目——如果您觉得有用，可以请我喝杯咖啡">
 					<Button Click="Kofi_OnClick" ToolTip.Tip="ko-fi.com/mgth">
 						<StackPanel Orientation="Horizontal" Spacing="6">
 							<Path Data="{StaticResource Lbm.Icon.Coffee}" Width="13" Height="13" Stretch="Uniform"
@@ -251,8 +251,8 @@
 					<Border Classes="SettingCard" IsVisible="{Binding RescueShortcutSupported}">
 						<StackPanel>
 							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Shield}"
-							                     Header="Rescue shortcut"
-							                     Description="Frees the cursor when it gets trapped where you cannot click. Hold it for about a second. One key plus at least one of Ctrl, Alt, Shift or Win.">
+							                     Header="脱困快捷键"
+							                     Description="当光标被困在无法点击的位置时用来解救。按住约一秒钟。一个普通键加上 Ctrl、Alt、Shift 或 Win 中的至少一个。">
 								<controls:ShortcutBox Shortcut="{Binding Model.RescueShortcut, Mode=TwoWay, FallbackValue=''}"
 								                      MinWidth="170" HorizontalAlignment="Right"/>
 							</controls:SettingRow>

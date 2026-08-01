@@ -116,7 +116,7 @@ public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
     {
         if (e.Event != LittleBigMouseEvent.ShortcutUnavailable) return;
         Dispatcher.UIThread.Post(() => ShortcutWarning =
-            $"{e.Payload} is already taken by another application — the rescue shortcut is NOT active.");
+            $"{e.Payload} 已被其他程序占用——脱困快捷键未生效。");
     }
 
     /// <summary>

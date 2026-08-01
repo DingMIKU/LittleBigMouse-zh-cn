@@ -101,22 +101,22 @@ public class LocationControlViewModel : ViewModel<MonitorsLayout>, ISavable
         _virtualLayoutOrigin = this.WhenAnyValue(e => e.Model)
             .Select(m => m?.IsVirtual != true ? ""
                 : m.SourceOrigin is { Length: > 0 } origin
-                    ? $"Foreign layout, shown for inspection: {origin}"
-                    : "Foreign layout, shown for inspection")
+                    ? $"外部布局，仅供查看：{origin}"
+                    : "外部布局，仅供查看")
             .ToProperty(this, e => e.VirtualLayoutOrigin);
 
         // The click means the same thing in both modes — hand the layout to the engine
         // and keep it — so only the second line has to say what the mode adds.
         _startTooltip = this.WhenAnyValue(e => e.Model)
-            .Select(m => m?.IsVirtual == true ? "Simulate" : "Apply and start")
+            .Select(m => m?.IsVirtual == true ? "模拟" : "应用并启动")
             .ToProperty(this, e => e.StartTooltip);
 
         _startTooltipDetail = this.WhenAnyValue(e => e.Model, e => e.LiveUpdate)
             .Select(t => t.Item1?.IsVirtual == true
-                ? "Send this layout to the daemon for validation. The input hook stays off — a foreign layout never drives the local mouse."
+                ? "将此布局发送给守护进程进行验证。输入 hook 保持关闭——外部布局永远不会驱动本地鼠标。"
                 : t.Item2
-                    ? "Live update is on: your changes are already being felt, but none of them is saved. This keeps them."
-                    : "Save the layout and hand it to the mouse engine. Use the arrow to have changes sent as you make them instead.")
+                    ? "实时更新已开启：您的修改已经在生效，但都没有保存。点击会保留这些修改。"
+                    : "保存布局并将其交给鼠标引擎。如果希望边编辑边发送，请使用旁边的箭头。")
             .ToProperty(this, e => e.StartTooltipDetail);
 
         BackToLocalLayoutCommand = ReactiveCommand.Create(
@@ -220,7 +220,7 @@ public class LocationControlViewModel : ViewModel<MonitorsLayout>, ISavable
                     break;
                 case LittleBigMouseEvent.LoadFailed:
                     Dispatcher.UIThread.Invoke(() =>
-                        DaemonLayoutInfo = string.IsNullOrEmpty(e.Payload) ? "load failed" : e.Payload);
+                        DaemonLayoutInfo = string.IsNullOrEmpty(e.Payload) ? "加载失败" : e.Payload);
                     break;
                 // The panic shortcut ran. Ending live preview is not cosmetic: the pump
                 // would otherwise hand the daemon back, within its next tick, the very
@@ -239,8 +239,8 @@ public class LocationControlViewModel : ViewModel<MonitorsLayout>, ISavable
                         var wasPreviewing = LiveUpdate;
                         LiveUpdate = false;
                         DaemonLayoutInfo = wasPreviewing
-                            ? "rescued: back to the saved layout"
-                            : "rescued: engine stopped";
+                            ? "已脱困：回到已保存的布局"
+                            : "已脱困：引擎已停止";
                         if (wasPreviewing) _ = AbandonPreviewAsync();
                     });
                     break;

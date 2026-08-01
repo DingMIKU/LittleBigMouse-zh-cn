@@ -32,10 +32,10 @@
 			<StackPanel Orientation="Horizontal" Spacing="8">
 				<Path Data="{StaticResource Lbm.Icon.Virtual}" Width="14" Height="14"
 				      Stretch="Uniform" VerticalAlignment="Center"/>
-				<TextBlock Text="Virtual layout" FontWeight="SemiBold" VerticalAlignment="Center"/>
+				<TextBlock Text="虚拟布局" FontWeight="SemiBold" VerticalAlignment="Center"/>
 				<TextBlock Text="{Binding DaemonLayoutInfo}" Opacity="0.75" VerticalAlignment="Center"
 				           IsVisible="{Binding DaemonLayoutInfo, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
-				<Button Content="Back to local layout"
+				<Button Content="返回本地布局"
 				        Command="{Binding BackToLocalLayoutCommand}"
 				        FontSize="12" Padding="8,2" VerticalAlignment="Center"/>
 			</StackPanel>

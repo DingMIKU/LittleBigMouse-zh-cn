@@ -1,7 +1,7 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         x:Class="LittleBigMouse.Ui.Avalonia.Controls.UnsavedChangesDialog"
-        Title="Unsaved layout"
+        Title="未保存的布局"
         Width="480"
         SizeToContent="Height"
         CanResize="False"
@@ -16,7 +16,7 @@
 			      Fill="#E0A030" Width="26" Height="26" Stretch="Uniform"
 			      VerticalAlignment="Center"/>
 			<TextBlock x:Name="HeadingText"
-			           Text="Your layout has not been saved"
+			           Text="您的布局尚未保存"
 			           FontSize="16" FontWeight="SemiBold"
 			           Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"
 			           VerticalAlignment="Center" TextWrapping="Wrap"/>
@@ -31,12 +31,12 @@
 		<TextBlock x:Name="SaveNote" TextWrapping="Wrap" FontSize="12"
 		           Foreground="{DynamicResource Lbm.Brushes.Text.Secondary}"
 		           IsVisible="False"
-		           Text="Live update is on, so this layout is the one currently driving the mouse — saving it keeps what you have been feeling."/>
+		           Text="实时更新已开启，这个布局就是当前驱动鼠标的那个——保存它可以保留您一直感受到的效果。"/>
 
 		<StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
-			<Button x:Name="CancelButton" Content="Cancel" Click="OnCancelClick" IsCancel="True"/>
-			<Button x:Name="ContinueButton" Content="Keep unsaved" Click="OnContinueClick"/>
-			<Button x:Name="SaveButton" Content="Save" Click="OnSaveClick"
+			<Button x:Name="CancelButton" Content="取消" Click="OnCancelClick" IsCancel="True"/>
+			<Button x:Name="ContinueButton" Content="保留未保存" Click="OnContinueClick"/>
+			<Button x:Name="SaveButton" Content="保存" Click="OnSaveClick"
 			        IsVisible="False" IsDefault="True"/>
 		</StackPanel>
 
