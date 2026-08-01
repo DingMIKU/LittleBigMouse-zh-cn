@@ -262,6 +262,10 @@ public class ApplicationUpdaterViewModel : ViewModel, IApplicationUpdater
         if (string.IsNullOrWhiteSpace(text)) return false;
         text = text.Trim();
         if (text[0] is 'v' or 'V') text = text[1..];
+        // 接受 "5.6.0-zh" / "5.6.0-zh.1" 等带后缀的版本号（汉化版 release tag 形式）
+        // prerelease 标志的 release 在前面已经过滤了，能进到这里的都是有效的
+        var dashIndex = text.IndexOf('-');
+        if (dashIndex >= 0) text = text[..dashIndex];
         return Version.TryParse(text, out version!);
     }
     
