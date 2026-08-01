@@ -155,7 +155,7 @@
 
 			<StackPanel Spacing="12">
 
-				<TextBlock Text="Section" FontWeight="SemiBold" FontSize="15"/>
+				<TextBlock Text="分区" FontWeight="SemiBold" FontSize="15"/>
 
 				<!-- Two settings, two states each: the number says how hard the edge
 				     pushes back, the switch turns it into a wall outright. -->
@@ -163,22 +163,22 @@
 				      RowDefinitions="Auto,Auto,Auto"
 				      ColumnSpacing="12" RowSpacing="8">
 
-					<TextBlock Grid.Row="0" Grid.Column="1" Classes="caption" Text="resistance"/>
-					<TextBlock Grid.Row="0" Grid.Column="2" Classes="caption" Text="block"/>
+					<TextBlock Grid.Row="0" Grid.Column="1" Classes="caption" Text="阻力"/>
+					<TextBlock Grid.Row="0" Grid.Column="2" Classes="caption" Text="拦截"/>
 
-					<TextBlock Grid.Row="1" Grid.Column="0" Text="Move" VerticalAlignment="Center"/>
+					<TextBlock Grid.Row="1" Grid.Column="0" Text="移动" VerticalAlignment="Center"/>
 					<controls:DoubleBox Grid.Row="1" Grid.Column="1"
 					                    PointerWheelChanged="OnMouseWheel"
-					                    ToolTip.Tip="Resistance in mm opposing a plain cursor move"
+					                    ToolTip.Tip="阻碍普通光标移动的阻力值（毫米）"
 					                    IsEnabled="{Binding !Selected.Model.MoveBlock}"
 					                    Value="{Binding Selected.Move}"/>
 					<ToggleSwitch Grid.Row="1" Grid.Column="2" Classes="compact"
 					              IsChecked="{Binding Selected.Model.MoveBlock}"/>
 
-					<TextBlock Grid.Row="2" Grid.Column="0" Text="Drag" VerticalAlignment="Center"/>
+					<TextBlock Grid.Row="2" Grid.Column="0" Text="拖动" VerticalAlignment="Center"/>
 					<controls:DoubleBox Grid.Row="2" Grid.Column="1"
 					                    PointerWheelChanged="OnMouseWheel"
-					                    ToolTip.Tip="Resistance in mm opposing a move made with a mouse button held"
+					                    ToolTip.Tip="阻碍按住鼠标按键拖动的阻力值（毫米）"
 					                    IsEnabled="{Binding !Selected.Model.DragBlock}"
 					                    Value="{Binding Selected.Drag}"/>
 					<ToggleSwitch Grid.Row="2" Grid.Column="2" Classes="compact"
@@ -192,16 +192,16 @@
 					<!-- A crossing is defined per source edge, so a symmetric passage
 					     has to exist on both sides. Forgetting the other half is the
 					     easiest way to get a border that opens one way by accident. -->
-					<Button Grid.Column="0" Content="Mirror" HorizontalAlignment="Stretch"
+					<Button Grid.Column="0" Content="镜像" HorizontalAlignment="Stretch"
 					        HorizontalContentAlignment="Center" CornerRadius="6"
 					        IsEnabled="{Binding Selected.CanMirror}"
-					        ToolTip.Tip="Copy this section onto the facing edge of the monitor across it"
+					        ToolTip.Tip="将该分区复制到对面显示器的对应边上"
 					        Click="OnMirror"/>
 
-					<Button Grid.Column="1" Content="Delete" HorizontalAlignment="Stretch"
+					<Button Grid.Column="1" Content="删除" HorizontalAlignment="Stretch"
 					        HorizontalContentAlignment="Center" CornerRadius="6"
 					        Classes="danger"
-					        ToolTip.Tip="Remove this section (Delete)"
+					        ToolTip.Tip="移除该分区（Delete 键）"
 					        Click="OnDelete"/>
 				</Grid>
 
@@ -209,7 +209,7 @@
 					IsVisible="{Binding Selected.Side.IsFullyBlocked}"
 					TextWrapping="Wrap" MaxWidth="230" FontSize="11"
 					Foreground="{StaticResource Section.Warning}"
-					Text="This edge is fully blocked in both modes. Ctrl still forces a crossing on Windows and X11, but not on Wayland."/>
+					Text="该边在两种模式下都被完全拦截。在 Windows 和 X11 上仍可用 Ctrl 强制穿越，Wayland 不行。"/>
 			</StackPanel>
 		</Border>
 		</Viewbox>
