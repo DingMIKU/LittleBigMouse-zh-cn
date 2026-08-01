@@ -255,7 +255,7 @@
                                                 IsEnabled="{Binding !Samsung.Busy}">
                                             <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                                                 <Path Data="{StaticResource Samsung.Icon.Search}"/>
-                                                <TextBlock Text="Discover" FontSize="11" VerticalAlignment="Center"/>
+                                                <TextBlock Text="发现" FontSize="11" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                         <Button Grid.Column="1" Classes="compactAction" HorizontalAlignment="Stretch"
@@ -263,7 +263,7 @@
                                                 IsEnabled="{Binding !Samsung.Busy}">
                                             <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
                                                 <Path Data="{StaticResource Samsung.Icon.Link}"/>
-                                                <TextBlock Text="Pair" FontSize="11" VerticalAlignment="Center"/>
+                                                <TextBlock Text="配对" FontSize="11" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                     </Grid>
@@ -280,7 +280,7 @@
                                     </ComboBox>
 
                                     <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
-                                        <TextBlock Classes="cardTitle" Margin="0" Text="WI-FI MAC" VerticalAlignment="Center"/>
+                                        <TextBlock Classes="cardTitle" Margin="0" Text="Wi-Fi MAC" VerticalAlignment="Center"/>
                                         <TextBox Grid.Column="1" MinHeight="28" FontSize="11"
                                                  PlaceholderText="自动检测"
                                                  Text="{Binding Samsung.MacAddress, Mode=TwoWay}"
@@ -300,7 +300,7 @@
                                                 IsEnabled="{Binding !Samsung.Busy}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <Path Data="{StaticResource Samsung.Icon.Play}"/>
-                                                <TextBlock Text="Run macro" VerticalAlignment="Center"/>
+                                                <TextBlock Text="运行宏" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                     </StackPanel>
@@ -325,7 +325,7 @@
                                     <Button Grid.Column="2" Classes="remoteButton power" HorizontalAlignment="Right"
                                             Command="{Binding Samsung.PowerOffCommand}"
                                             IsEnabled="{Binding !Samsung.Busy}"
-                                            ToolTip.Tip="Power off">
+                                            ToolTip.Tip="关机">
                                         <Path Data="{StaticResource Samsung.Icon.Power}"/>
                                     </Button>
                                 </Grid>
@@ -491,7 +491,7 @@
                                                 IsEnabled="{Binding !Hisense.Busy}">
                                             <StackPanel Orientation="Horizontal" Spacing="6">
                                                 <Path Data="{StaticResource Samsung.Icon.Play}"/>
-                                                <TextBlock Text="Run macro" VerticalAlignment="Center"/>
+                                                <TextBlock Text="运行宏" VerticalAlignment="Center"/>
                                             </StackPanel>
                                         </Button>
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.55" TextWrapping="Wrap"
@@ -505,7 +505,7 @@
                                 <Expander Classes="flat" Header="激光强度 · 实验性">
                                     <StackPanel Margin="0,8,0,0" Spacing="7">
                                         <TextBlock Classes="rowLabel" FontSize="10" Opacity="0.65" TextWrapping="Wrap"
-                                                   Text="The slider sends its 0–10 value as a raw numeric payload to this platform_service action."/>
+                                                   Text="滑块会将其 0–10 的值作为原始数字载荷发送到该 platform_service 操作。"/>
                                         <Grid ColumnDefinitions="*,Auto" ColumnSpacing="6">
                                             <TextBox MinHeight="34" FontSize="11"
                                                      PlaceholderText="changelaserluminance"
@@ -595,7 +595,7 @@
                                                Foreground="#8E8E96" VerticalAlignment="Center"/>
                                     <Button Grid.Column="2" Classes="remoteButton power" HorizontalAlignment="Right"
                                             Command="{Binding Hisense.PowerOffCommand}" IsEnabled="{Binding !Hisense.Busy}"
-                                            ToolTip.Tip="Power off">
+                                            ToolTip.Tip="关机">
                                         <Path Data="{StaticResource Samsung.Icon.Power}"/>
                                     </Button>
                                 </Grid>
@@ -742,7 +742,7 @@
                 <Border Classes="card faders" IsVisible="{Binding ImageVisibility}">
                     <StackPanel>
                         <Grid ColumnDefinitions="*,Auto">
-                            <TextBlock Classes="cardTitle" Text="Image"/>
+                            <TextBlock Classes="cardTitle" Text="图像"/>
                             <ToggleButton Grid.Column="1" FontSize="11" Padding="6,2"
                                           VerticalAlignment="Top"
                                           IsChecked="{Binding Vcp.LiveRead, Mode=TwoWay}"
@@ -754,12 +754,12 @@
 
                             <StackPanel IsVisible="{Binding BrightnessVisibility}">
                                 <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Brightness}"/>
-                                <TextBlock Classes="faderLabel" Text="Brightness"/>
+                                <TextBlock Classes="faderLabel" Text="亮度"/>
                             </StackPanel>
 
                             <StackPanel IsVisible="{Binding ContrastVisibility}">
                                 <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Contrast}"/>
-                                <TextBlock Classes="faderLabel" Text="Contrast"/>
+                                <TextBlock Classes="faderLabel" Text="对比度"/>
                             </StackPanel>
 
                         </StackPanel>
@@ -769,22 +769,22 @@
                 <!-- White balance -->
                 <Border Classes="card faders" IsVisible="{Binding GainVisibility}">
                     <StackPanel>
-                        <TextBlock Classes="cardTitle" Text="White balance — gain"/>
+                        <TextBlock Classes="cardTitle" Text="白平衡 — 增益"/>
                         <StackPanel Orientation="Horizontal" Spacing="6">
 
                             <StackPanel>
                                 <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Gain.Red}"/>
-                                <TextBlock Classes="faderLabel" Text="Red"/>
+                                <TextBlock Classes="faderLabel" Text="红"/>
                             </StackPanel>
 
                             <StackPanel>
                                 <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Gain.Green}"/>
-                                <TextBlock Classes="faderLabel" Text="Green"/>
+                                <TextBlock Classes="faderLabel" Text="绿"/>
                             </StackPanel>
 
                             <StackPanel>
                                 <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Gain.Blue}"/>
-                                <TextBlock Classes="faderLabel" Text="Blue"/>
+                                <TextBlock Classes="faderLabel" Text="蓝"/>
                             </StackPanel>
 
                         </StackPanel>
@@ -797,27 +797,27 @@
             <Border Classes="card" IsVisible="{Binding AdvancedVisibility}">
                 <Expander Classes="flat">
                     <Expander.Header>
-                        <TextBlock Classes="rowLabel" Text="Advanced — drive, calibration"/>
+                        <TextBlock Classes="rowLabel" Text="高级 — 驱动、校准"/>
                     </Expander.Header>
                     <StackPanel Margin="0,8,0,0">
 
                         <StackPanel IsVisible="{Binding DriveVisibility}">
-                            <TextBlock Classes="cardTitle" Text="Drive"/>
+                            <TextBlock Classes="cardTitle" Text="驱动"/>
                             <StackPanel Orientation="Horizontal" Spacing="6">
 
                                 <StackPanel>
                                     <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Drive.Red}"/>
-                                    <TextBlock Classes="faderLabel" Text="Red"/>
+                                    <TextBlock Classes="faderLabel" Text="红"/>
                                 </StackPanel>
 
                                 <StackPanel>
                                     <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Drive.Green}"/>
-                                    <TextBlock Classes="faderLabel" Text="Green"/>
+                                    <TextBlock Classes="faderLabel" Text="绿"/>
                                 </StackPanel>
 
                                 <StackPanel>
                                     <mvvm.Avalonia:ViewLocator Model="{Binding Vcp.Drive.Blue}"/>
-                                    <TextBlock Classes="faderLabel" Text="Blue"/>
+                                    <TextBlock Classes="faderLabel" Text="蓝"/>
                                 </StackPanel>
 
                             </StackPanel>
@@ -825,7 +825,7 @@
 
                         <!-- Argyll calibration is experimental: hidden unless enabled in the options -->
                         <StackPanel IsVisible="{Binding CalibrationVisibility}">
-                            <TextBlock Classes="cardTitle" Text="Calibration" Margin="0,8,0,6"/>
+                            <TextBlock Classes="cardTitle" Text="校准" Margin="0,8,0,6"/>
 
                             <StackPanel Orientation="Horizontal" Spacing="14" Margin="0,0,0,4">
                                 <StackPanel>
@@ -836,7 +836,7 @@
                                                    Value="{Binding ArgyllProbe.ColorTemp, Mode=TwoWay}"/>
                                 </StackPanel>
                                 <StackPanel>
-                                    <TextBlock Classes="faderLabel" HorizontalAlignment="Left" Margin="0,0,0,2" Text="Observer"/>
+                                    <TextBlock Classes="faderLabel" HorizontalAlignment="Left" Margin="0,0,0,2" Text="观察者"/>
                                     <ComboBox MinWidth="170" FontSize="12"
                                               ItemsSource="{Binding Observers}"
                                               SelectedValue="{Binding ArgyllProbe.Observer, Mode=TwoWay}"
@@ -849,7 +849,7 @@
                                     </ComboBox>
                                 </StackPanel>
                                 <StackPanel>
-                                    <TextBlock Classes="faderLabel" HorizontalAlignment="Left" Margin="0,0,0,2" Text="Speed"/>
+                                    <TextBlock Classes="faderLabel" HorizontalAlignment="Left" Margin="0,0,0,2" Text="速度"/>
                                     <ComboBox MinWidth="110" FontSize="12"
                                               ItemsSource="{Binding Speeds}"
                                               SelectedItem="{Binding SelectedSpeed, Mode=TwoWay}">

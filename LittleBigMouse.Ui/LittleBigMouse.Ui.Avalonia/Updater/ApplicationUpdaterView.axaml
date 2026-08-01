@@ -30,11 +30,11 @@
             <Button Background="Transparent" BorderThickness="0" Padding="5"
                     VerticalAlignment="Center" HorizontalAlignment="Left"
                     Click="Kofi_OnClick"
-                    ToolTip.Tip="If Little Big Mouse is useful to you, support its development on Ko-fi">
+                    ToolTip.Tip="如果 Little Big Mouse 对您有帮助，欢迎在 Ko-fi 上支持其开发">
                 <StackPanel Orientation="Horizontal" Spacing="6">
                     <Path Data="{StaticResource Lbm.Icon.Coffee}" Width="14" Height="14" Stretch="Uniform"
                           Fill="{DynamicResource SystemAccentColor}" VerticalAlignment="Center"/>
-                    <TextBlock Text="Support on Ko-fi" Foreground="{DynamicResource SystemAccentColor}" VerticalAlignment="Center"/>
+                    <TextBlock Text="在 Ko-fi 上支持" Foreground="{DynamicResource SystemAccentColor}" VerticalAlignment="Center"/>
                 </StackPanel>
             </Button>
             <StackPanel Grid.Column="1" Orientation="Horizontal">

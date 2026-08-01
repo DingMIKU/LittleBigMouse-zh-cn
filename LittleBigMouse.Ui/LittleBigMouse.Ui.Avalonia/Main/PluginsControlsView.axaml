@@ -16,7 +16,7 @@
 				<icons:IconView Height="22"
 				                Width="22"
 				                Path="Icon/Options"
-				                ToolTip.Tip="Options"/>
+				                ToolTip.Tip="选项"/>
 			</ToggleButton>
 
 			<Border Classes="ToolbarSeparator"/>

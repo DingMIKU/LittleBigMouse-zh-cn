@@ -14,7 +14,7 @@
 
 			<Border Grid.Row="0" BorderThickness="0,0,0,1" BorderBrush="{DynamicResource Lbm.Brushes.Card.Separator}" Padding="18,12">
 				<Grid ColumnDefinitions="*,Auto">
-					<TextBlock Text="Settings" FontSize="15" FontWeight="SemiBold"
+					<TextBlock Text="设置" FontSize="15" FontWeight="SemiBold"
 					           Foreground="{DynamicResource Lbm.Brushes.Text.Primary}"
 					           VerticalAlignment="Center"/>
 					<Border Grid.Column="1" Classes="Badge Success"
@@ -51,7 +51,7 @@
 			<ScrollViewer Grid.Row="2" x:Name="SettingsScroll">
 				<StackPanel Margin="16,2,16,18">
 
-					<TextBlock Classes="SectionHeader" Text="General"/>
+					<TextBlock Classes="SectionHeader" Text="常规"/>
 
 					<Border Classes="SettingCard">
 						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Update}"
@@ -150,7 +150,7 @@
 						</controls:SettingRow>
 					</Border>
 
-					<TextBlock Classes="SectionHeader" Text="Mouse"/>
+					<TextBlock Classes="SectionHeader" Text="鼠标"/>
 
 					<Border Classes="SettingCard">
 						<StackPanel>
@@ -262,7 +262,7 @@
 						</StackPanel>
 					</Border>
 
-					<TextBlock Classes="SectionHeader" Text="Layout"/>
+					<TextBlock Classes="SectionHeader" Text="布局"/>
 
 					<Border Classes="SettingCard">
 						<StackPanel>
@@ -333,7 +333,7 @@
 											<Button Grid.Column="1" Classes="IconButton"
 											        Command="{Binding $parent[ListBox].((options:LbmOptionsViewModel)DataContext).RemoveExcludedProcessCommand}"
 											        CommandParameter="{Binding}"
-											        ToolTip.Tip="Remove">
+											        ToolTip.Tip="删除">
 												<Path Data="{StaticResource Lbm.Icon.Trash}" Width="14" Height="14" Stretch="Uniform"/>
 											</Button>
 										</Grid>

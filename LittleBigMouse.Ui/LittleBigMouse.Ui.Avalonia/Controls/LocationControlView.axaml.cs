@@ -86,7 +86,7 @@ public partial class LocationControlView : UserControl
         }
         catch (Exception ex)
         {
-            await ShowErrorAsync("Open virtual layout failed", ex);
+            await ShowErrorAsync("打开虚拟布局失败", ex);
         }
     }
 
@@ -120,7 +120,7 @@ public partial class LocationControlView : UserControl
         }
         catch (Exception ex)
         {
-            await ShowErrorAsync("Export failed", ex);
+            await ShowErrorAsync("导出失败", ex);
         }
     }
 
@@ -141,7 +141,7 @@ public partial class LocationControlView : UserControl
         }
         catch (Exception ex)
         {
-            await ShowErrorAsync("Copy failed", ex);
+            await ShowErrorAsync("复制失败", ex);
         }
     }
 

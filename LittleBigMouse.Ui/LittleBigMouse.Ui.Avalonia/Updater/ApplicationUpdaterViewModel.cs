@@ -149,11 +149,11 @@ public class ApplicationUpdaterViewModel : ViewModel, IApplicationUpdater
         }
         catch (Win32Exception)
         {
-            Message = "Update failed";
+            Message = "更新失败";
         }
         catch (WebException)
         {
-            Message = "Download failed";
+            Message = "下载失败";
         }
     }
 

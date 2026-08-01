@@ -140,8 +140,8 @@ public class MainViewModel : ViewModel, IMainViewModel, IMainPluginsViewModel
 
         var result = await MessageBoxManager
             .GetMessageBoxStandard(
-                "Exit LittleBigMouse?",
-                "LittleBigMouse will stop controlling mouse transitions until it is started again.",
+                "退出 LittleBigMouse？",
+                "退出后 LittleBigMouse 将停止控制鼠标跨屏，直到再次启动。",
                 ButtonEnum.YesNo,
                 Icon.Question, WindowStartupLocation.CenterOwner
                 )
