@@ -300,7 +300,10 @@ public class MainService : ReactiveModel, IMainService
         // Hidden where the app cannot update itself (Linux: the distribution package
         // owns updates) — clicking it would be a no-op.
         if (_updaterLocator().IsSupported)
+        {
             await _notify.AddMenuAsync(-1, "检查更新","Icon/lbm_on", async () => await _updaterLocator().CheckUpdateAsync(true));
+            await _notify.AddMenuAsync(-1, "检查汉化版更新","Icon/lbm_on", async () => await _updaterLocator().CheckChineseUpdateAsync(true));
+        }
         await _notify.AddMenuAsync(-1, "打开","Icon/lbm_off", ShowControlAsync);
         await _notify.AddMenuAsync(-1, "启动","Icon/Start", StartFromUserAsync);
         await _notify.AddMenuAsync(-1, "停止","Icon/Stop", () =>

@@ -105,6 +105,21 @@ public class ApplicationUpdaterViewModel : ViewModel, IApplicationUpdater
 
     public ICommand UpdateCommand { get; }
 
+    /// <summary>显示"汉化版"标题栏。CheckChineseVersion 设置为 true，UI 显示汉化版标签。</summary>
+    public bool IsChineseChannel
+    {
+        get => _isChineseChannel;
+        set => this.RaiseAndSetIfChanged(ref _isChineseChannel, value);
+    }
+    bool _isChineseChannel;
+
+    /// <summary>检查汉化版专用更新（DingMIKU/LittleBigMouse-zhcn）。</summary>
+    public async Task CheckChineseUpdateAsync(bool show)
+    {
+        IsChineseChannel = true;
+        await CheckUpdateAsync(show, "https://api.github.com/repos/DingMIKU/LittleBigMouse-zhcn/releases", "汉化版");
+    }
+
     public bool NewVersionFound => _newVersionFound.Value;
     readonly ObservableAsPropertyHelper<bool> _newVersionFound;
 
@@ -157,12 +172,61 @@ public class ApplicationUpdaterViewModel : ViewModel, IApplicationUpdater
         }
     }
 
-    public async Task CheckVersion()
+    public async Task CheckUpdateAsync(bool show)
+    {
+        await CheckUpdateAsync(show, "https://api.github.com/repos/Mgth/LittleBigMouse/releases", "原版");
+    }
+
+    public async Task CheckUpdateAsync(bool show, string url, string channelLabel)
+    {
+        if (!IsSupported) return;
+
+        if(show)
+        {
+            var updaterView = new ApplicationUpdaterView
+            {
+                DataContext = this
+            };
+            updaterView.Show();
+        }
+
+        try
+        {
+            await CheckVersion(url);
+        }
+        catch (Win32Exception)
+        {
+            Message = "更新失败";
+        }
+        catch (WebException)
+        {
+            Message = "下载失败";
+        }
+
+        if (NewVersionFound)
+        {
+            if(!show)
+            {
+                var updaterView = new ApplicationUpdaterView
+                {
+                    DataContext = this
+                };
+                updaterView.Show();
+            }
+
+            if (Updated)
+            {
+                return;
+            }
+        }
+    }
+
+    public async Task CheckVersion(string url)
     {
         using var client = new HttpClient();
 
         client.DefaultRequestHeaders.Add("User-Agent", "LittleBigMouse");
-        var r = await client.GetAsync("https://api.github.com/repos/Mgth/LittleBigMouse/releases");
+        var r = await client.GetAsync(url);
         var json = JsonNode.Parse(await r.Content.ReadAsStringAsync());
 
         if (json is not JsonArray releases) return;
@@ -207,38 +271,4 @@ public class ApplicationUpdaterViewModel : ViewModel, IApplicationUpdater
     /// </summary>
     public bool IsSupported => OperatingSystem.IsWindows();
 
-    public async Task CheckUpdateAsync(bool show)
-    {
-        if (!IsSupported) return;
-
-        if(show)
-        {
-            var updaterView = new ApplicationUpdaterView
-            {
-                DataContext = this
-            };
-            updaterView.Show();
-        }
-
-        await CheckVersion();
-
-        if (NewVersionFound)
-        {
-            if(!show)
-            {
-                var updaterView = new ApplicationUpdaterView
-                {
-                    DataContext = this
-                };
-                updaterView.Show();
-            }
-
-            if (Updated)
-            {
-                //Application.Current.Shutdown();
-                return;
-            }
-        }
-    }
-    
 }

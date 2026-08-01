@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Collections.ObjectModel;
 using System.Linq;
 using System.Reactive.Linq;
+using System.Threading.Tasks;
 using System.Runtime.Serialization;
 using System.Windows.Input;
 using DynamicData;
@@ -22,11 +23,15 @@ namespace LittleBigMouse.Ui.Avalonia.Options;
 
 public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
 {
+    readonly IApplicationUpdater? _updater;
+
     public LbmOptionsViewModel(
         IProcessesCollector collector,
         IMainService mainService,
-        ILittleBigMouseClientService daemon)
+        ILittleBigMouseClientService daemon,
+        IApplicationUpdater? updater = null)
     {
+        _updater = updater;
         // Turning a permission OFF must fix the current layout right away, not
         // wait for the next monitor move: compact resolves the existing overlaps
         // (AllowOverlaps) or closes the existing gaps (AllowDiscontinuity).
@@ -51,6 +56,10 @@ public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
         RemoveExcludedProcessCommand = ReactiveCommand.Create<string?>(RemoveExcludedProcess);
 
         AddDefaultsCommand = ReactiveCommand.Create(AddDefaults);
+
+        CheckChineseUpdateCommand = ReactiveCommand.Create(
+            async () => await (_updater?.CheckChineseUpdateAsync(true) ?? Task.CompletedTask),
+            this.WhenAnyValue(e => e.UpdaterSupported));
 
         _adjustPointerAllowed = this
             .WhenAnyValue(e => e.Model.IsUnaryRatio, (bool r) => r)
@@ -176,6 +185,12 @@ public class LbmOptionsViewModel : ViewModel<ILayoutOptions>
     // Top up the list with any built-in default exclusions (game launchers) not already present.
     // Restores defaults a user pruned, and surfaces newly-added ones (e.g. Xbox games, #494).
     public ICommand AddDefaultsCommand { get; }
+
+    /// <summary>检查汉化版更新命令。汉化版独立于原版，有自己的 release。</summary>
+    public ICommand CheckChineseUpdateCommand { get; }
+
+    public bool UpdaterSupported => _updater?.IsSupported ?? false;
+
     void AddDefaults()
     {
         if (Model == null) return;

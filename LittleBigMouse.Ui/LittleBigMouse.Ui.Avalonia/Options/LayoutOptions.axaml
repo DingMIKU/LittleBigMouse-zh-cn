@@ -54,11 +54,24 @@
 					<TextBlock Classes="SectionHeader" Text="常规"/>
 
 					<Border Classes="SettingCard">
-						<controls:SettingRow Icon="{StaticResource Lbm.Icon.Update}"
-						                     Header="自动检查更新"
-						                     Description="在后台联网检查新版本">
-							<ToggleSwitch IsChecked="{Binding Model.AutoUpdate, FallbackValue=false, Mode=TwoWay}"/>
-						</controls:SettingRow>
+						<StackPanel>
+							<controls:SettingRow Icon="{StaticResource Lbm.Icon.Update}"
+							                     Header="自动检查更新"
+							                     Description="在后台联网检查新版本（官方原版）">
+								<ToggleSwitch IsChecked="{Binding Model.AutoUpdate, FallbackValue=false, Mode=TwoWay}"/>
+							</controls:SettingRow>
+							<Border Classes="SettingSeparator"/>
+							<controls:SettingRow Classes="Sub"
+							                     Header="检查汉化版更新"
+							                     Description="从 DingMIKU/LittleBigMouse-zhcn 检查汉化版 release">
+								<Button Classes="ToolbarButton"
+								        Command="{Binding CheckChineseUpdateCommand}"
+								        IsEnabled="{Binding UpdaterSupported}"
+								        ToolTip.Tip="打开更新窗口检查汉化版是否有新版本">
+									<TextBlock Text="检查"/>
+								</Button>
+							</controls:SettingRow>
+						</StackPanel>
 					</Border>
 
 					<Border Classes="SettingCard">

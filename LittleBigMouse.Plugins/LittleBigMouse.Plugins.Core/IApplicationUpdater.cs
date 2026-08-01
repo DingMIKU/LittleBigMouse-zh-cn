@@ -9,5 +9,9 @@ public interface IApplicationUpdater
     /// </summary>
     bool IsSupported { get; }
 
+    /// <summary>检查原版（mgth/LittleBigMouse）更新。</summary>
     Task CheckUpdateAsync(bool show);
+
+    /// <summary>检查汉化版（DingMIKU/LittleBigMouse-zhcn）更新。</summary>
+    Task CheckChineseUpdateAsync(bool show);
 }
