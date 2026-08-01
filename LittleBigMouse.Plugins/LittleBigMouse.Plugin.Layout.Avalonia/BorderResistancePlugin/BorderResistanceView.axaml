@@ -114,7 +114,7 @@
 			VerticalAlignment="Bottom" HorizontalAlignment="Left"
 			Margin="22"
 			Padding="2"
-			ToolTip.Tip="Show the sections on the real screens"
+			ToolTip.Tip="在真实屏幕上显示分区"
 			IsChecked="{Binding ShowOnScreens}">
 
 			<icons:IconView
