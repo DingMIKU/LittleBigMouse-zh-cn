@@ -99,11 +99,11 @@
 					     which is not what a mode is. No tips in here — a tip inside a flyout
 					     lands on the pointer, over the item being clicked. -->
 					<MenuFlyout Placement="TopEdgeAlignedLeft">
-						<MenuItem Header="Apply on click"
+						<MenuItem Header="点击时应用"
 						          ToggleType="Radio" GroupName="ApplyMode"
 						          IsChecked="{Binding !LiveUpdate, Mode=OneWay}"
 						          Command="{Binding ManualUpdateCommand}"/>
-						<MenuItem Header="Live update"
+						<MenuItem Header="实时更新"
 						          ToggleType="Radio" GroupName="ApplyMode"
 						          IsChecked="{Binding LiveUpdate, Mode=OneWay}"
 						          IsEnabled="{Binding CanLiveUpdate}"
